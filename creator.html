@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rika Irmawan (@rikairma_one) — Creator Media Kit</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Editorial Serif) & DM Sans (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F4',
+                        sand: '#F2ECE6',
+                        latte: '#E4D8CE',
+                        espresso: '#2C221E',
+                        mocha: '#6E5A52',
+                        roseclay: '#B87A76',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F4;
+            color: #2C221E;
+            font-family: 'DM Sans', sans-serif;
+        }
+        /* Bingkai foto melengkung ala editorial majalah */
+        .arch-frame {
+            border-radius: 140px 140px 24px 24px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-roseclay/20 selection:text-espresso">
+
+    <!-- Navbar Minimalis -->
+    <nav class="sticky top-0 z-50 bg-cream/85 backdrop-blur-md border-b border-latte/60">
+        <div class="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="font-serif italic text-xl font-semibold tracking-wide text-espresso">
+                Rika Irmawan.
+            </a>
+            <div class="flex items-center gap-5 text-xs sm:text-sm font-medium text-mocha">
+                <a href="#insight" class="hover:text-espresso transition">Insight</a>
+                <a href="#konten" class="hover:text-espresso transition">Konten</a>
+                <a href="#collab" class="hover:text-espresso transition">Kolaborasi</a>
+                <a href="index.html" class="hidden sm:inline-flex items-center gap-1 text-roseclay hover:text-espresso transition">
+                    Work/IT <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Layout Editorial Asimetris di Desktop, Rapi di Mobile) -->
+    <header class="max-w-3xl mx-auto px-6 pt-10 pb-14">
+        <div class="flex flex-col sm:flex-row items-center gap-8 sm:gap-10">
+            
+            <!-- Slot Foto Profil (Tinggal ganti src="profil-rika.jpg" setelah upload foto ke GitHub) -->
+            <div class="w-44 sm:w-52 shrink-0">
+                <div class="arch-frame overflow-hidden bg-sand border border-latte p-1.5 shadow-sm">
+                    <img src="profil-rika.jpg" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x500/E4D8CE/2C221E?text=Foto+Rika';" 
+                         alt="Rika Irmawan" 
+                         class="w-full h-56 sm:h-64 object-cover arch-frame">
+                </div>
+            </div>
+
+            <!-- Intro & Bio -->
+            <div class="text-center sm:text-left flex-1">
+                <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-roseclay font-semibold mb-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-roseclay"></span>
+                    Creator Media Kit &bull; 2026
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso leading-tight mb-2">
+                    Rika <span class="italic font-normal text-mocha">Irmawan</span>
+                </h1>
+                <p class="text-xs sm:text-sm font-medium text-mocha mb-4">
+                    @rikairma_one &mdash; Daily Beauty, Hijab & Lifestyle
+                </p>
+
+                <p class="text-sm text-mocha/90 leading-relaxed mb-6">
+                    Berbagi keseharian seputar eksplorasi <em>beginner makeup</em>, gaya hijab praktis, dan keseimbangan hidup sebagai anak data. Menghadirkan ulasan produk yang jujur, hangat, dan mudah diikuti.
+                </p>
+
+                <!-- Tombol Aksi -->
+                <div class="flex flex-col sm:flex-row items-center gap-2.5">
+                    <a href="https://wa.me/6285924045433?text=Halo%20Rika,%20saya%20tertarik%20untuk%20kerja%20sama%20(endorsement/collab)%20di%20Instagram%20@rikairma_one." 
+                       target="_blank"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium hover:bg-mocha transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        WhatsApp Business
+                    </a>
+                    <a href="mailto:rikairmawan03@gmail.com?subject=Endorsement%20Inquiry%20-%20@rikairma_one" 
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-transparent border border-espresso/25 text-espresso text-xs sm:text-sm font-medium hover:bg-sand transition">
+                        <i data-lucide="mail" class="w-4 h-4 text-roseclay"></i>
+                        Email Inquiry
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Garis Pemisah Halus -->
+    <div class="max-w-3xl mx-auto px-6"><hr class="border-latte/70"></div>
+
+    <!-- Statistik & Demografi -->
+    <section id="insight" class="max-w-3xl mx-auto px-6 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
+            <div>
+                <span class="text-[11px] uppercase tracking-[0.16em] text-roseclay font-semibold">Audience Insights</span>
+                <h2 class="font-serif text-2xl font-semibold text-espresso mt-0.5">Jangkauan & Demografi</h2>
+            </div>
+            <p class="text-xs text-mocha">Data organik 30 hari terakhir (IG Dashboard)</p>
+        </div>
+
+        <!-- 4 Metrik Utama (Gaya Minimalis tanpa shadow tebal) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+            <div class="bg-sand/60 p-4 rounded-2xl border border-latte/70">
+                <p class="text-xs text-mocha mb-1">Pengikut</p>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">21,6K+</p>
+                <p class="text-[11px] text-roseclay font-medium mt-1">Organik & Aktif</p>
+            </div>
+
+            <div class="bg-sand/60 p-4 rounded-2xl border border-latte/70">
+                <p class="text-xs text-mocha mb-1">Tayangan / Bln</p>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">63,3K+</p>
+                <p class="text-[11px] text-roseclay font-medium mt-1">+274,5% Growth</p>
+            </div>
+
+            <div class="bg-sand/60 p-4 rounded-2xl border border-latte/70">
+                <p class="text-xs text-mocha mb-1">Top Views</p>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">25,9K</p>
+                <p class="text-[11px] text-mocha/80 mt-1">Avg. 3K–11K / post</p>
+            </div>
+
+            <div class="bg-sand/60 p-4 rounded-2xl border border-latte/70">
+                <p class="text-xs text-mocha mb-1">Lokasi Utama</p>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">95,6%</p>
+                <p class="text-[11px] text-mocha/80 mt-1">Indonesia</p>
+            </div>
+        </div>
+
+        <!-- Detail Usia & Kecocokan Brand -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white/70 p-5 rounded-2xl border border-latte/70">
+                <h3 class="text-xs uppercase tracking-wider font-bold text-espresso mb-4">Rentang Usia Audiens</h3>
+                <div class="space-y-3 text-xs">
+                    <div>
+                        <div class="flex justify-between text-espresso font-medium mb-1">
+                            <span>25 – 34 Tahun (Usia Produktif)</span>
+                            <span>55,6%</span>
+                        </div>
+                        <div class="w-full bg-sand h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-espresso h-full rounded-full" style="width: 55.6%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-espresso font-medium mb-1">
+                            <span>18 – 24 Tahun (Gen-Z / Mahasiswa)</span>
+                            <span>25,9%</span>
+                        </div>
+                        <div class="w-full bg-sand h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-roseclay h-full rounded-full" style="width: 25.9%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-mocha mb-1">
+                            <span>35 – 44 Tahun</span>
+                            <span>13,8%</span>
+                        </div>
+                        <div class="w-full bg-sand h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-mocha/50 h-full rounded-full" style="width: 13.8%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white/70 p-5 rounded-2xl border border-latte/70 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xs uppercase tracking-wider font-bold text-espresso mb-2.5">Karakteristik Audiens</h3>
+                    <p class="text-xs text-mocha leading-relaxed mb-4">
+                        Sebanyak <strong>81,5% audiens berada di rentang usia 18–34 tahun</strong> dengan daya beli aktif. Sangat ideal untuk kampanye produk harian yang <em>relatable</em>.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full bg-sand text-espresso text-[11px] font-medium">Daily Skincare & Makeup</span>
+                    <span class="px-2.5 py-1 rounded-full bg-sand text-espresso text-[11px] font-medium">Hijab & Fashion</span>
+                    <span class="px-2.5 py-1 rounded-full bg-sand text-espresso text-[11px] font-medium">Lifestyle & F&B</span>
+                    <span class="px-2.5 py-1 rounded-full bg-sand text-espresso text-[11px] font-medium">Tech & Productivity</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Garis Pemisah Halus -->
+    <div class="max-w-3xl mx-auto px-6"><hr class="border-latte/70"></div>
+
+    <!-- Pilar Konten -->
+    <section id="konten" class="max-w-3xl mx-auto px-6 py-12">
+        <div class="mb-7">
+            <span class="text-[11px] uppercase tracking-[0.16em] text-roseclay font-semibold">Content Direction</span>
+            <h2 class="font-serif text-2xl font-semibold text-espresso mt-0.5">Pilar Konten Utama</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-white/70 border border-latte/70">
+                <span class="font-serif italic text-lg text-roseclay block mb-2">01.</span>
+                <h3 class="font-semibold text-sm text-espresso mb-1.5">Beginner Beauty & Hijab</h3>
+                <p class="text-xs text-mocha leading-relaxed">
+                    Tutorial makeup simpel yang mudah ditiru pemula, <em>honest first impression</em> produk lokal, dan inspirasi hijab sehari-hari.
+                </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/70 border border-latte/70">
+                <span class="font-serif italic text-lg text-roseclay block mb-2">02.</span>
+                <h3 class="font-semibold text-sm text-espresso mb-1.5">Aesthetic Daily & GRWM</h3>
+                <p class="text-xs text-mocha leading-relaxed">
+                    Potret keseharian bernuansa hangat, <em>Get Ready With Me</em> sebelum beraktivitas, serta rekomendasi barang favorit.
+                </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/70 border border-latte/70">
+                <span class="font-serif italic text-lg text-roseclay block mb-2">03.</span>
+                <h3 class="font-semibold text-sm text-espresso mb-1.5">Tech Girl & Productivity</h3>
+                <p class="text-xs text-mocha leading-relaxed">
+                    Sisi profesional sebagai <em>Data Enthusiast</em>—cocok untuk produk penunjang kerja, aplikasi digital, dan gaya hidup modern.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Garis Pemisah Halus -->
+    <div class="max-w-3xl mx-auto px-6"><hr class="border-latte/70"></div>
+
+    <!-- Layanan Kerja Sama -->
+    <section id="collab" class="max-w-3xl mx-auto px-6 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
+            <div>
+                <span class="text-[11px] uppercase tracking-[0.16em] text-roseclay font-semibold">Collaboration</span>
+                <h2 class="font-serif text-2xl font-semibold text-espresso mt-0.5">Bentuk Kerja Sama</h2>
+            </div>
+            <span class="text-xs font-medium text-roseclay bg-roseclay/10 px-3 py-1 rounded-full self-start sm:self-auto">
+                Open Paid Endorse & Barter
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
+            <div class="p-4 rounded-2xl bg-sand/50 border border-latte/70 flex items-start gap-3.5">
+                <div class="p-2 rounded-xl bg-white border border-latte text-espresso shrink-0 mt-0.5">
+                    <i data-lucide="film" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-sm text-espresso">Instagram Reels (15–60s)</h3>
+                    <p class="text-xs text-mocha mt-1 leading-relaxed">
+                        Video vertikal natural (GRWM, tutorial, atau <em>soft-selling</em> review) dengan penyampaian yang ramah.
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sand/50 border border-latte/70 flex items-start gap-3.5">
+                <div class="p-2 rounded-xl bg-white border border-latte text-espresso shrink-0 mt-0.5">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-sm text-espresso">Instagram Story (3 Frame)</h3>
+                    <p class="text-xs text-mocha mt-1 leading-relaxed">
+                        <em>Unboxing</em> paket, demo pemakaian langsung, serta penyematan stiker tautan produk.
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sand/50 border border-latte/70 flex items-start gap-3.5">
+                <div class="p-2 rounded-xl bg-white border border-latte text-espresso shrink-0 mt-0.5">
+                    <i data-lucide="image" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-sm text-espresso">Photo Feed / Carousel</h3>
+                    <p class="text-xs text-mocha mt-1 leading-relaxed">
+                        Foto produk estetis dengan tone warna hangat yang menyatu dengan <em>feed</em>, lengkap dengan ulasan di <em>caption</em>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sand/50 border border-latte/70 flex items-start gap-3.5">
+                <div class="p-2 rounded-xl bg-white border border-latte text-espresso shrink-0 mt-0.5">
+                    <i data-lucide="repeat" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-sm text-espresso">Cross-Post Threads</h3>
+                    <p class="text-xs text-mocha mt-1 leading-relaxed">
+                        Opsi tambahan membagikan ulang ulasan atau foto ke akun Threads (@rikairma_one) untuk memperluas jangkauan.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kotak Kontak Penutup -->
+        <div class="bg-espresso text-cream rounded-3xl p-7 sm:p-8 text-center">
+            <h3 class="font-serif text-xl sm:text-2xl font-medium mb-2">
+                Mari Berkolaborasi Bersama
+            </h3>
+            <p class="text-xs sm:text-sm text-latte max-w-md mx-auto mb-6 leading-relaxed">
+                Untuk permintaan <em>rate card</em>, pengiriman produk, atau diskusi konsep kampanye, silakan hubungi melalui kontak di bawah ini.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="https://wa.me/6285924045433?text=Halo%20Rika,%20boleh%20minta%20info%20rate%20card%20dan%20kerja%20sama%20untuk%20Instagram%20@rikairma_one?" 
+                   target="_blank"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-cream text-espresso text-xs sm:text-sm font-semibold hover:bg-sand transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    0859-2404-5433 (WhatsApp)
+                </a>
+                <a href="mailto:rikairmawan03@gmail.com?subject=Business%20Inquiry%20-%20@rikairma_one" 
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-latte/30 text-cream text-xs sm:text-sm font-medium hover:bg-white/10 transition">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    rikairmawan03@gmail.com
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto px-6 py-8 text-center text-xs text-mocha/80 border-t border-latte/60">
+        <p class="mb-1.5">&copy; 2026 Rika Irmawan (@rikairma_one).</p>
+        <p>
+            Mencari layanan Data & Systems Automation? 
+            <a href="index.html" class="text-espresso font-medium underline underline-offset-4 hover:text-roseclay">Lihat Portofolio Profesional</a>.
+        </p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
