@@ -1,332 +1,860 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio Rika Irmawan | Data Automation & Dashboard Specialist</title>
+    <title>Rika Irmawan — Data Automation & Business Intelligence Specialist</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <!-- AOS Library untuk animasi scroll -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
-        
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            scroll-behavior: smooth; 
+        /* 3 Tema Executive (Bisa diganti real-time di Navbar) */
+        :root {
+            --bg-main: #F8FAFC;
+            --bg-card: rgba(255, 255, 255, 0.82);
+            --bg-soft: #EFF4F9;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --accent: #2563EB;
+            --accent-secondary: #7C3AED;
+            --border-color: rgba(203, 213, 225, 0.75);
+            --orb-1: rgba(37, 99, 235, 0.14);
+            --orb-2: rgba(124, 58, 237, 0.14);
+            --btn-bg: #0F172A;
+            --btn-text: #F8FAFC;
+        }
+
+        [data-theme="obsidian"] {
+            --bg-main: #090D16;
+            --bg-card: rgba(17, 24, 39, 0.80);
+            --bg-soft: #111827;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent: #38BDF8;
+            --accent-secondary: #A855F7;
+            --border-color: rgba(51, 65, 85, 0.75);
+            --orb-1: rgba(56, 189, 248, 0.14);
+            --orb-2: rgba(168, 85, 247, 0.14);
+            --btn-bg: #F8FAFC;
+            --btn-text: #090D16;
+        }
+
+        [data-theme="emerald"] {
+            --bg-main: #F4F7F5;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-soft: #E7EFEA;
+            --text-primary: #0F241D;
+            --text-secondary: #3E5950;
+            --accent: #059669;
+            --accent-secondary: #0D9488;
+            --border-color: rgba(167, 201, 187, 0.75);
+            --orb-1: rgba(5, 150, 105, 0.14);
+            --orb-2: rgba(13, 148, 136, 0.14);
+            --btn-bg: #0F241D;
+            --btn-text: #F4F7F5;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.5s ease, color 0.5s ease;
             overflow-x: hidden;
         }
 
-        .glass-card { 
-            background: rgba(255, 255, 255, 0.8); 
-            backdrop-filter: blur(12px); 
-            border: 1px solid rgba(255, 255, 255, 0.3); 
+        .font-serif-editorial {
+            font-family: 'Space Grotesk', sans-serif;
+            font-style: normal !important;
+            letter-spacing: -0.02em;
         }
 
-        .gradient-text { 
-            background: linear-gradient(90deg, #2563eb, #7c3aed); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent; 
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Hover effect yang lebih halus */
-        .card-hover {
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .card-hover:hover { 
-            transform: translateY(-12px) scale(1.01); 
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        .gradient-accent-text {
+            background: linear-gradient(120deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .dashboard-mockup { 
-            background: #1e1e1e; 
-            border-radius: 2rem; 
-            overflow: hidden; 
-            border: 4px solid #334155; 
-            position: relative; 
-            transition: all 0.6s ease;
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.5s ease, border-color 0.5s ease;
+            transform-style: preserve-3d;
+        }
+        .glass-card:hover {
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.16);
         }
 
-        .img-overlay { 
-            background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent); 
+        .soft-card {
+            background-color: var(--bg-soft);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.5s ease, border-color 0.5s ease;
         }
 
-        .contact-gradient { 
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); 
+        .primary-btn {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            transition: all 0.3s ease;
+        }
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
         }
 
-        /* Animasi mengapung untuk dekorasi */
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
-
-        .floating-blob {
-            animation: float 8s ease-in-out infinite;
+        /* Ambient Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
             filter: blur(80px);
-            opacity: 0.4;
             z-index: -1;
+            pointer-events: none;
+            animation: floatOrb 13s ease-in-out infinite alternate;
+            transition: background 0.6s ease;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, -24px) scale(1.08); }
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        /* Marquee Tech Stack Berjalan */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 28s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Scroll-Reveal & Staggered Cascade */
+        .reveal {
+            opacity: 0;
+            transform: translateY(34px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--stagger-delay, 0ms);
+        }
+        .reveal.active .stagger-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.9s infinite;
+            color: var(--accent);
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Dashboard Frame */
+        .dashboard-frame {
+            background: #0B1120;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            position: relative;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 leading-relaxed">
+<body class="antialiased">
 
-    <!-- Dekorasi Latar Belakang -->
-    <div class="fixed top-0 left-0 w-full h-full pointer-events-none overflow-hidden" style="z-index: -1;">
-        <div class="floating-blob absolute top-[10%] left-[5%] w-96 h-96 bg-blue-200 rounded-full"></div>
-        <div class="floating-blob absolute bottom-[10%] right-[5%] w-[30rem] h-[30rem] bg-purple-200 rounded-full" style="animation-delay: -2s;"></div>
-    </div>
+    <!-- Ambient Background Orbs -->
+    <div id="orb1" class="ambient-orb w-80 h-80 top-10 -left-20" style="background: var(--orb-1);"></div>
+    <div id="orb2" class="ambient-orb w-96 h-96 bottom-16 -right-20" style="background: var(--orb-2); animation-delay: -5s;"></div>
 
-    <!-- Navigasi -->
-    <nav class="fixed w-full z-50 px-6 py-4">
-        <div class="max-w-6xl mx-auto flex justify-between items-center glass-card px-6 py-3 rounded-2xl shadow-sm">
-            <span class="font-black tracking-tighter text-xl text-slate-900 uppercase">Rika.</span>
-            <div class="space-x-8 text-xs font-bold uppercase tracking-widest text-slate-500">
-                <a href="#about" class="hover:text-blue-600 transition-colors">Profil</a>
-                <a href="#projects" class="hover:text-blue-600 transition-colors">Portofolio</a>
-                <a href="#contact" class="hover:text-blue-600 transition-colors">Hubungi</a>
+    <!-- Top Scroll Progress Bar -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-1 z-50 transition-all duration-150" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-secondary));"></div>
+
+    <!-- Sticky Glass Navbar -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-500" style="background: var(--bg-card); border-color: var(--border-color);">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
+            <a href="#" class="font-extrabold tracking-tight text-lg sm:text-xl flex items-center gap-2">
+                <span>Rika Irmawan<span style="color: var(--accent);">.</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-widest" style="color: var(--text-secondary);">
+                <a href="#dampak" class="hover:opacity-75 transition">Dampak</a>
+                <a href="#keahlian" class="hover:opacity-75 transition">Keahlian</a>
+                <a href="#proyek" class="hover:opacity-75 transition">Studi Kasus</a>
+                <a href="#kontak" class="hover:opacity-75 transition">Kontak</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- 3-Theme Switcher -->
+                <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full soft-card" title="Ganti Tema Tampilan">
+                    <span class="text-[10px] font-semibold hidden sm:inline mr-1" style="color: var(--text-secondary);">Tema:</span>
+                    <button onclick="setTheme('default')" id="theme-default" aria-label="Tema Clean Pearl" class="w-4 h-4 rounded-full bg-[#F8FAFC] border border-slate-400 ring-2 ring-offset-1 ring-blue-500 cursor-pointer transition-transform hover:scale-110"></button>
+                    <button onclick="setTheme('obsidian')" id="theme-obsidian" aria-label="Tema Midnight Obsidian" class="w-4 h-4 rounded-full bg-[#090D16] border border-slate-500 cursor-pointer transition-transform hover:scale-110"></button>
+                    <button onclick="setTheme('emerald')" id="theme-emerald" aria-label="Tema Emerald Ledger" class="w-4 h-4 rounded-full bg-[#059669] border border-white cursor-pointer transition-transform hover:scale-110"></button>
+                </div>
+
+                <!-- Jembatan ke Creator Media Kit -->
+                <a href="creator.html" class="primary-btn text-xs font-semibold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Creator Kit</span>
+                </a>
             </div>
         </div>
     </nav>
 
-    <!-- Header -->
-    <header id="about" class="pt-40 pb-24 px-6 text-center md:text-left">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
-            <div class="relative group" data-aos="zoom-in" data-aos-duration="1000">
-                <div class="w-56 h-56 rounded-[3rem] p-1 bg-gradient-to-tr from-blue-600 to-purple-600 shadow-2xl transform rotate-2 group-hover:rotate-0 transition-all duration-500">
-                    <img src="https://lh3.googleusercontent.com/d/1ulYGJltus5ZZOhldQYPhk5hi71FZ0ZUi" alt="Rika Irmawan" class="w-full h-full object-cover rounded-[2.8rem] bg-slate-200">
+    <!-- Hero Section -->
+    <header class="max-w-5xl mx-auto px-5 pt-12 pb-14">
+        <div class="flex flex-col md:flex-row items-center gap-10 sm:gap-12">
+            
+            <!-- Foto Profil dengan Bingkai Modern -->
+            <div id="heroPhotoParallax" class="relative w-48 sm:w-56 shrink-0 group transition-transform duration-150 ease-out">
+                <div class="rounded-[2.5rem] overflow-hidden p-1.5 shadow-xl transition-transform duration-500 group-hover:scale-[1.02]" style="background: linear-gradient(135deg, var(--accent), var(--accent-secondary));">
+                    <img src="profil-rika.jpg" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/450x520/1e293b/f8fafc?text=Rika+Irmawan';" 
+                         alt="Rika Irmawan" 
+                         class="w-full h-60 sm:h-68 object-cover rounded-[2.25rem] bg-slate-900">
                 </div>
-                <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-2xl shadow-xl flex gap-2 items-center border border-slate-100">
-                    <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
-                    <span class="text-[10px] font-black uppercase tracking-widest text-slate-800">Tersedia untuk Kolaborasi</span>
+                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 glass-card px-4 py-1.5 rounded-full shadow-md whitespace-nowrap flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span class="text-[11px] font-bold tracking-wide">Available for Hire &amp; Projects</span>
                 </div>
             </div>
-            
-            <div class="flex-1" data-aos="fade-left" data-aos-duration="1000">
-                <h1 class="text-6xl md:text-7xl font-black tracking-tighter text-slate-900 mb-6 uppercase">
-                    Rika <span class="gradient-text">Irmawan</span>
-                </h1>
-                <p class="text-xl text-slate-500 font-light max-w-2xl mb-8 leading-relaxed italic">
-                    "Membantu bisnis mengoptimalkan operasional melalui sistem data otomatis dan visualisasi dashboard yang informatif."
+
+            <!-- Narasi Utama & Typing Animation -->
+            <div class="text-center md:text-left flex-1 mt-2 md:mt-0">
+                <p class="text-xs uppercase tracking-[0.22em] font-extrabold mb-2" style="color: var(--accent);">
+                    Data Automation &amp; BI Portfolio
                 </p>
-                <div class="flex flex-wrap justify-center md:justify-start gap-3">
-                    <span class="px-4 py-2 bg-blue-50 text-blue-600 rounded-xl text-xs font-bold border border-blue-100">#DataAutomation</span>
-                    <span class="px-4 py-2 bg-purple-50 text-purple-600 rounded-xl text-xs font-bold border border-purple-100">#SpreadsheetExpert</span>
-                    <span class="px-4 py-2 bg-emerald-50 text-emerald-600 rounded-xl text-xs font-bold border border-emerald-100">#OperationsAnalyst</span>
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.12] mb-4">
+                    Rika Irmawan — <br>
+                    <span id="typingRole" class="font-serif-editorial italic font-normal gradient-accent-text typing-cursor">Data Automation Specialist</span>
+                </h1>
+                <p class="text-sm sm:text-base leading-relaxed mb-7 max-w-2xl" style="color: var(--text-secondary);">
+                    Mengubah data operasional yang rumit menjadi <strong style="color: var(--text-primary);">sistem laporan otomatis</strong> dan <strong style="color: var(--text-primary);">dashboard Business Intelligence interaktif</strong> untuk mempercepat pengambilan keputusan bisnis.
+                </p>
+
+                <!-- Tombol Aksi Cepat -->
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <a href="#proyek" class="primary-btn inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold shadow-md">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        Eksplorasi Dashboard
+                    </a>
+                    <button onclick="copyEmail()" class="glass-card inline-flex items-center gap-2 px-4 py-3 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4" style="color: var(--accent);"></i>
+                        Salin Email Bisnis
+                    </button>
+                    <a href="https://wa.me/6281214059632?text=Halo%20Rika!%20Saya%20tertarik%20berdiskusi%20mengenai%20kebutuhan%20Data%20%26%20Dashboard." target="_blank" rel="noopener noreferrer" class="glass-card inline-flex items-center gap-2 px-4 py-3 rounded-full text-xs sm:text-sm font-semibold">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-500"></i>
+                        WhatsApp
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-6 pb-24 space-y-40">
+    <!-- Running Tech Stack Marquee -->
+    <div class="border-y py-3 overflow-hidden mb-14" style="border-color: var(--border-color); background: var(--bg-soft);">
+        <div class="marquee-track flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-bold" style="color: var(--text-secondary);">
+            <span>✦ Automated Pivot &amp; Reporting</span>
+            <span>✦ Sales &amp; Profit Margin Analytics</span>
+            <span>✦ Multi-Warehouse Stock Control</span>
+            <span>✦ SLA &amp; Customer Support KPI</span>
+            <span>✦ Google Sheets &amp; Apps Script</span>
+            <span>✦ Web Monitoring Portals</span>
+            <span>✦ Automated Pivot &amp; Reporting</span>
+            <span>✦ Sales &amp; Profit Margin Analytics</span>
+            <span>✦ Multi-Warehouse Stock Control</span>
+            <span>✦ SLA &amp; Customer Support KPI</span>
+            <span>✦ Google Sheets &amp; Apps Script</span>
+            <span>✦ Web Monitoring Portals</span>
+        </div>
+    </div>
 
-        <!-- COLLABORATIVE PROJECTS -->
-        <section class="space-y-12">
-            <div class="flex items-center gap-4" data-aos="fade-right">
-                <h2 class="text-3xl font-black text-slate-900 tracking-tighter uppercase italic">Web Projects</h2>
-                <div class="h-px bg-slate-200 flex-1"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-8">
-                <a href="https://ramadhan-ra-2026.vercel.app/" target="_blank" 
-                   class="bg-white border-2 border-slate-100 p-8 rounded-[2.5rem] shadow-xl card-hover flex flex-col justify-between group"
-                   data-aos="fade-up" data-aos-delay="100">
-                    <div>
-                        <div class="flex justify-between items-start mb-6">
-                            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-all duration-500">
-                                <i class="fa fa-calendar-check text-xl"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-black text-slate-800 uppercase italic mb-2">Ramadhan RA Portal</h3>
-                        <p class="text-slate-500 text-sm italic">Sistem monitoring aktivitas ibadah personal dengan kalkulasi otomatis.</p>
-                    </div>
-                    <div class="mt-8 flex items-center justify-between text-slate-400 group-hover:text-blue-600 transition-colors">
-                        <span class="text-[10px] font-black uppercase tracking-widest">Kunjungi Situs</span>
-                        <i class="fa fa-arrow-right transform group-hover:translate-x-2 transition-transform"></i>
-                    </div>
-                </a>
-                <a href="https://ramadhan-group.vercel.app/" target="_blank" 
-                   class="bg-slate-900 p-8 rounded-[2.5rem] shadow-2xl card-hover flex flex-col justify-between border-4 border-emerald-500/20 group"
-                   data-aos="fade-up" data-aos-delay="300">
-                    <div>
-                        <div class="flex justify-between items-start mb-6">
-                            <div class="w-12 h-12 bg-emerald-500 text-white rounded-xl flex items-center justify-center">
-                                <i class="fa fa-users-viewfinder text-xl"></i>
-                            </div>
-                            <span class="text-[9px] font-black bg-blue-600 text-white px-3 py-1 rounded-full uppercase tracking-widest animate-pulse">Live Sync</span>
-                        </div>
-                        <h3 class="text-2xl font-black text-white uppercase italic mb-2 text-emerald-400">Khatam Hub Group</h3>
-                        <p class="text-slate-400 text-sm italic">Platform kolaborasi untuk memantau progres bersama secara real-time.</p>
-                    </div>
-                    <div class="mt-8 flex items-center justify-between text-slate-500 group-hover:text-emerald-400 transition-colors">
-                        <span class="text-[10px] font-black uppercase tracking-widest">Buka Dashboard</span>
-                        <i class="fa fa-arrow-right transform group-hover:translate-x-2 transition-transform"></i>
-                    </div>
-                </a>
-            </div>
-        </section>
+    <!-- Section 1: Impact Metrics (Angka Berputar Saat Di-Scroll) -->
+    <section id="dampak" class="max-w-5xl mx-auto px-5 mb-16 reveal">
+        <div class="mb-6">
+            <span class="text-xs uppercase tracking-widest font-extrabold" style="color: var(--accent);">Measurable Impact</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+                Efisiensi &amp; Akurasi <span class="font-serif-editorial italic font-normal">Sistem Data</span>
+            </h2>
+        </div>
 
-        <!-- DASHBOARD SYSTEMS SECTION -->
-        <section id="projects" class="space-y-32">
-            <div class="text-center space-y-4" data-aos="fade-up">
-                <h2 class="text-5xl font-black text-slate-900 tracking-tighter uppercase italic">Business Intelligence</h2>
-                <p class="text-slate-400 font-medium italic">Transformasi data mentah menjadi wawasan bisnis yang terukur.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+            <div class="glass-card tilt-card stagger-item p-5 rounded-2xl" style="--stagger-delay: 60ms;">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] uppercase tracking-wider font-bold" style="color: var(--text-secondary);">Efisiensi Rekap</span>
+                    <i data-lucide="zap" class="w-4 h-4" style="color: var(--accent);"></i>
+                </div>
+                <p class="text-2xl sm:text-3xl font-extrabold count-up" data-target="75" data-suffix="%" data-decimals="0">0%</p>
+                <p class="text-[11px] mt-1 font-medium" style="color: var(--text-secondary);">Pengurangan waktu manual</p>
             </div>
 
+            <div class="glass-card tilt-card stagger-item p-5 rounded-2xl" style="--stagger-delay: 160ms;">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] uppercase tracking-wider font-bold" style="color: var(--text-secondary);">Sistem BI</span>
+                    <i data-lucide="bar-chart-2" class="w-4 h-4" style="color: var(--accent);"></i>
+                </div>
+                <p class="text-2xl sm:text-3xl font-extrabold count-up" data-target="3" data-suffix="+ Core" data-decimals="0">0</p>
+                <p class="text-[11px] mt-1 font-medium" style="color: var(--text-secondary);">Sales, Gudang &amp; CS SLA</p>
+            </div>
+
+            <div class="glass-card tilt-card stagger-item p-5 rounded-2xl" style="--stagger-delay: 260ms;">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] uppercase tracking-wider font-bold" style="color: var(--text-secondary);">Live Web Apps</span>
+                    <i data-lucide="globe" class="w-4 h-4" style="color: var(--accent);"></i>
+                </div>
+                <p class="text-2xl sm:text-3xl font-extrabold count-up" data-target="3" data-suffix=" Portals" data-decimals="0">0</p>
+                <p class="text-[11px] mt-1 font-medium" style="color: var(--text-secondary);">Real-time cloud sync</p>
+            </div>
+
+            <div class="glass-card tilt-card stagger-item p-5 rounded-2xl" style="--stagger-delay: 360ms;">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] uppercase tracking-wider font-bold" style="color: var(--text-secondary);">Akurasi Data</span>
+                    <i data-lucide="check-circle-2" class="w-4 h-4" style="color: var(--accent);"></i>
+                </div>
+                <p class="text-2xl sm:text-3xl font-extrabold count-up" data-target="99.5" data-suffix="%" data-decimals="1">0%</p>
+                <p class="text-[11px] mt-1 font-medium" style="color: var(--text-secondary);">Validasi formula otomatis</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Core Tools & Expertise -->
+    <section id="keahlian" class="max-w-5xl mx-auto px-5 mb-16 reveal">
+        <div class="mb-6">
+            <span class="text-xs uppercase tracking-widest font-extrabold" style="color: var(--accent);">Core Capabilities</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+                Keahlian &amp; <span class="font-serif-editorial italic font-normal">Alat Tempur</span>
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card tilt-card stagger-item p-6 rounded-2xl" style="--stagger-delay: 60ms;">
+                <div class="w-10 h-10 rounded-xl soft-card flex items-center justify-center mb-4">
+                    <i data-lucide="table-2" class="w-5 h-5" style="color: var(--accent);"></i>
+                </div>
+                <h3 class="font-bold text-base mb-1.5">Spreadsheet Architecture</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                    Perancangan struktur database rapi di Google Sheets &amp; Excel menggunakan Query, Pivot dinamis, dan XLOOKUP.
+                </p>
+            </div>
+
+            <div class="glass-card tilt-card stagger-item p-6 rounded-2xl" style="--stagger-delay: 160ms;">
+                <div class="w-10 h-10 rounded-xl soft-card flex items-center justify-center mb-4">
+                    <i data-lucide="cpu" class="w-5 h-5" style="color: var(--accent);"></i>
+                </div>
+                <h3 class="font-bold text-base mb-1.5">Workflow Automation</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                    Otomatisasi alur input laporan harian menggunakan Google Apps Script agar tim bebas dari pekerjaan berulang.
+                </p>
+            </div>
+
+            <div class="glass-card tilt-card stagger-item p-6 rounded-2xl" style="--stagger-delay: 260ms;">
+                <div class="w-10 h-10 rounded-xl soft-card flex items-center justify-center mb-4">
+                    <i data-lucide="pie-chart" class="w-5 h-5" style="color: var(--accent);"></i>
+                </div>
+                <h3 class="font-bold text-base mb-1.5">BI Dashboard Design</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                    Visualisasi KPI penjualan, pergerakan stok multi-gudang, dan SLA layanan pelanggan yang mudah dibaca manajemen.
+                </p>
+            </div>
+
+            <div class="glass-card tilt-card stagger-item p-6 rounded-2xl" style="--stagger-delay: 360ms;">
+                <div class="w-10 h-10 rounded-xl soft-card flex items-center justify-center mb-4">
+                    <i data-lucide="code-2" class="w-5 h-5" style="color: var(--accent);"></i>
+                </div>
+                <h3 class="font-bold text-base mb-1.5">Web Portal Deployment</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                    Pengembangan aplikasi web ringan untuk pelacakan progres personal maupun kolaborasi tim secara real-time.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Interactive Project Showcase (Filter Kategori + Lightbox Zoom) -->
+    <section id="proyek" class="max-w-5xl mx-auto px-5 mb-16 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+                <span class="text-xs uppercase tracking-widest font-extrabold" style="color: var(--accent);">Selected Case Studies</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+                    Business Intelligence &amp; <span class="font-serif-editorial italic font-normal">Web Systems</span>
+                </h2>
+                <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+                    Klik gambar dashboard untuk memperbesar layar penuh &amp; melihat detail analisisnya.
+                </p>
+            </div>
+
+            <!-- Filter Tab Interaktif -->
+            <div class="flex flex-wrap gap-1.5">
+                <button onclick="filterProjects('all', this)" class="proj-filter-btn primary-btn px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+                    Semua Proyek (6)
+                </button>
+                <button onclick="filterProjects('bi', this)" class="proj-filter-btn glass-card px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+                    BI Dashboards (3)
+                </button>
+                <button onclick="filterProjects('web', this)" class="proj-filter-btn glass-card px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+                    Web Apps (3)
+                </button>
+            </div>
+        </div>
+
+        <!-- Daftar Studi Kasus Dashboard (BI) -->
+        <div class="space-y-8 mb-8" id="biProjectsContainer">
+            
             <!-- Dashboard 1: Sales -->
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                <div class="dashboard-mockup shadow-2xl card-hover group cursor-pointer aspect-video bg-slate-800" data-aos="zoom-in-right">
-                    <img src="Screenshot (88).png" alt="Sales Intelligence Dashboard" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
-                    <div class="absolute inset-0 img-overlay p-8 flex flex-col justify-end">
-                        <h4 class="text-xl font-black text-white uppercase italic">Sales & Revenue Analytics</h4>
+            <div class="project-card glass-card stagger-item p-5 sm:p-7 rounded-3xl grid md:grid-cols-12 gap-6 sm:gap-8 items-center" data-type="bi" style="--stagger-delay: 80ms;">
+                <div onclick="openLightbox(this)" 
+                     data-title="Sales & Revenue Analytics Dashboard"
+                     data-impact="Efisiensi waktu rekap laporan mingguan hingga 75%"
+                     data-desc="Sistem analisis penjualan terpadu untuk memantau pencapaian target tim, tren omzet bulanan, serta kalkulasi margin keuntungan bersih setiap lini produk secara otomatis."
+                     class="md:col-span-6 dashboard-frame group cursor-zoom-in aspect-video shadow-lg">
+                    <img src="Screenshot (88).png" 
+                         onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='dashboard-sales.png';}else{this.src='https://placehold.co/960x540/0f172a/38bdf8?text=Sales+%26+Revenue+Dashboard';}" 
+                         alt="Sales Performance Tracking" 
+                         class="w-full h-full object-cover opacity-95 group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent p-4 flex flex-col justify-between">
+                        <div class="flex justify-end">
+                            <span class="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold inline-flex items-center gap-1.5">
+                                <i data-lucide="maximize-2" class="w-3 h-3"></i> Perbesar
+                            </span>
+                        </div>
+                        <span class="text-xs font-bold text-white">Sales &amp; Revenue Analytics</span>
                     </div>
                 </div>
-                <div class="space-y-8" data-aos="fade-left">
-                    <div>
-                        <h3 class="text-3xl font-black text-slate-900 uppercase italic mb-4">Sales Performance Tracking</h3>
-                        <p class="text-slate-500 italic leading-relaxed">Sistem analisis penjualan terpadu untuk memantau produktivitas tim dan profitabilitas setiap lini produk secara mendalam.</p>
-                    </div>
-                    <div class="space-y-6">
-                        <h4 class="text-xs font-black uppercase tracking-[0.2em] text-blue-600">Fitur Utama:</h4>
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-4">
-                                <div class="w-6 h-6 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-1"><i class="fa fa-chart-line text-[10px]"></i></div>
-                                <div><span class="font-bold text-slate-800 block uppercase text-sm italic">Automated Pivot Reporting</span><p class="text-xs text-slate-500 italic">Penyajian laporan berkala yang otomatis terbagi berdasarkan performa agen dan regional.</p></div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <div class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-1"><i class="fa fa-calculator text-[10px]"></i></div>
-                                <div><span class="font-bold text-slate-800 block uppercase text-sm italic">Profit Margin Calculation</span><p class="text-xs text-slate-500 italic">Analisis keuntungan bersih secara real-time untuk mendukung efisiensi keuangan.</p></div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Dashboard 2: Gudang -->
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                <div class="order-2 md:order-1 space-y-8" data-aos="fade-right">
-                    <div>
-                        <h3 class="text-3xl font-black text-slate-900 uppercase italic mb-4">Inventory & Warehouse Control</h3>
-                        <p class="text-slate-500 italic leading-relaxed">Solusi manajemen stok untuk menjaga akurasi inventaris dan memantau pergerakan barang antar unit gudang.</p>
+                <div class="md:col-span-6 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full soft-card text-[11px] font-bold" style="color: var(--accent);">BI Dashboard</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 text-[11px] font-bold">75% Lebih Cepat</span>
                     </div>
-                    <div class="space-y-6">
-                        <h4 class="text-xs font-black uppercase tracking-[0.2em] text-emerald-600">Kapabilitas Sistem:</h4>
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-4">
-                                <div class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-1"><i class="fa fa-boxes-stacked text-[10px]"></i></div>
-                                <div><span class="font-bold text-slate-800 block uppercase text-sm italic">Stock Mutation Tracking</span><p class="text-xs text-slate-500 italic">Pencatatan mutasi barang masuk dan keluar yang tersinkronisasi antar cabang.</p></div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <div class="w-6 h-6 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-1"><i class="fa fa-warehouse text-[10px]"></i></div>
-                                <div><span class="font-bold text-slate-800 block uppercase text-sm italic">Multi-Warehouse Analytics</span><p class="text-xs text-slate-500 italic">Visualisasi ketersediaan stok di berbagai lokasi gudang untuk optimalisasi distribusi.</p></div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="order-1 md:order-2 dashboard-mockup shadow-2xl card-hover group border-emerald-900/30 aspect-video bg-slate-900" data-aos="zoom-in-left">
-                    <img src="Screenshot (90).png" alt="Inventory Analytics" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
-                    <div class="absolute inset-0 img-overlay p-8 flex flex-col justify-end">
-                        <h4 class="text-xl font-black text-white uppercase italic">Inventory Management System</h4>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dashboard 3: Customer Service -->
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                <div class="dashboard-mockup shadow-2xl card-hover group border-red-900/30 aspect-video bg-slate-900" data-aos="zoom-in-right">
-                    <img src="Screenshot (89).png" alt="Customer Service Analytics" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
-                    <div class="absolute inset-0 img-overlay p-8 flex flex-col justify-end">
-                        <h4 class="text-xl font-black text-white uppercase italic">Service Quality Analytics</h4>
-                    </div>
-                </div>
-                <div class="space-y-8" data-aos="fade-left">
-                    <div>
-                        <h3 class="text-3xl font-black text-slate-900 uppercase italic mb-4">Customer Support Monitoring</h3>
-                        <p class="text-slate-500 italic leading-relaxed">Analisis performa tim pelayanan pelanggan berdasarkan kecepatan respon dan tingkat kepuasan user.</p>
-                    </div>
-                    <div class="space-y-6">
-                        <h4 class="text-xs font-black uppercase tracking-[0.2em] text-red-600">Metrik Utama:</h4>
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-4">
-                                <div class="w-6 h-6 rounded-lg bg-red-100 text-red-600 flex items-center justify-center shrink-0 mt-1"><i class="fa fa-bolt text-[10px]"></i></div>
-                                <div><span class="font-bold text-slate-800 block uppercase text-sm italic">SLA & Response Time</span><p class="text-xs text-slate-500 italic">Monitoring durasi penanganan keluhan pelanggan untuk menjaga standar layanan.</p></div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION KONTAK -->
-        <section id="contact" class="contact-gradient rounded-[3rem] p-1 shadow-2xl overflow-hidden" data-aos="fade-up">
-            <div class="bg-slate-900/40 backdrop-blur-sm rounded-[2.9rem] p-12 md:p-20 text-center relative">
-                <div class="relative z-10 space-y-8">
-                    <div class="inline-block px-4 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-full mb-4">
-                        <span class="text-[10px] font-black text-blue-400 uppercase tracking-[0.3em]">Let's Work Together</span>
-                    </div>
-                    <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white italic">Tertarik Membangun Sistem Serupa?</h2>
-                    <p class="text-slate-400 text-lg font-light max-w-2xl mx-auto italic leading-relaxed">
-                        Terbuka untuk diskusi mengenai kebutuhan manajemen data, otomatisasi spreadsheet, atau pembuatan dashboard kustom untuk bisnis Anda.
+                    <h3 class="text-xl sm:text-2xl font-extrabold">Sales Performance Tracking</h3>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+                        Sistem analisis penjualan terpadu untuk memantau produktivitas agen, distribusi wilayah, dan profitabilitas bersih per produk tanpa rekap manual berulang.
                     </p>
-                    
-                    <div class="grid md:grid-cols-2 gap-6 pt-10 max-w-3xl mx-auto">
-                        <!-- WhatsApp Card -->
-                        <a href="https://wa.me/6281214059632" target="_blank" class="flex items-center justify-between p-6 bg-emerald-500 hover:bg-emerald-400 rounded-[2rem] transition-all group shadow-lg shadow-emerald-900/20">
-                            <div class="flex items-center gap-4 text-white">
-                                <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
-                                    <i class="fab fa-whatsapp text-2xl"></i>
-                                </div>
-                                <div class="text-left">
-                                    <span class="block text-[10px] font-black uppercase tracking-widest opacity-80">Fast Response</span>
-                                    <span class="text-lg font-bold">WhatsApp</span>
-                                </div>
-                            </div>
-                            <i class="fa fa-arrow-right text-white/50 group-hover:text-white group-hover:translate-x-2 transition-all"></i>
-                        </a>
-                        
-                        <!-- Email Card -->
-                        <a href="mailto:rikairmawan03@gmail.com" class="flex items-center justify-between p-6 bg-white hover:bg-slate-100 rounded-[2rem] transition-all group shadow-lg shadow-black/10">
-                            <div class="flex items-center gap-4 text-slate-900">
-                                <div class="w-12 h-12 bg-slate-900 text-white rounded-2xl flex items-center justify-center">
-                                    <i class="fa fa-envelope text-xl"></i>
-                                </div>
-                                <div class="text-left">
-                                    <span class="block text-[10px] font-black uppercase tracking-widest opacity-50">Business Inquiry</span>
-                                    <span class="text-lg font-bold">Email Me</span>
-                                </div>
-                            </div>
-                            <i class="fa fa-arrow-right text-slate-300 group-hover:text-slate-900 group-hover:translate-x-2 transition-all"></i>
-                        </a>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="soft-card p-3.5 rounded-2xl">
+                            <span class="text-xs font-bold block mb-0.5">Automated Pivot</span>
+                            <span class="text-[11px]" style="color: var(--text-secondary);">Rekap performa agen &amp; regional terupdate otomatis.</span>
+                        </div>
+                        <div class="soft-card p-3.5 rounded-2xl">
+                            <span class="text-xs font-bold block mb-0.5">Net Profit Margin</span>
+                            <span class="text-[11px]" style="color: var(--text-secondary);">Kalkulasi keuntungan bersih real-time per transaksi.</span>
+                        </div>
                     </div>
                 </div>
-                
-                <!-- Dekorasi Latar Belakang Kotak Kontak -->
-                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 blur-[100px] rounded-full"></div>
-                <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-600/10 blur-[100px] rounded-full"></div>
             </div>
-        </section>
 
-    </main>
+            <!-- Dashboard 2: Warehouse -->
+            <div class="project-card glass-card stagger-item p-5 sm:p-7 rounded-3xl grid md:grid-cols-12 gap-6 sm:gap-8 items-center" data-type="bi" style="--stagger-delay: 180ms;">
+                <div class="md:col-span-6 order-2 md:order-1 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full soft-card text-[11px] font-bold" style="color: var(--accent);">Supply Chain BI</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 text-[11px] font-bold">Zero Stock Blindspot</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold">Inventory &amp; Warehouse Control</h3>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+                        Solusi manajemen inventaris terpusat untuk menjaga akurasi saldo barang serta memantau pergerakan stok masuk dan keluar antar unit gudang.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="soft-card p-3.5 rounded-2xl">
+                            <span class="text-xs font-bold block mb-0.5">Stock Mutation Sync</span>
+                            <span class="text-[11px]" style="color: var(--text-secondary);">Pencatatan barang masuk/keluar tersinkronisasi antar cabang.</span>
+                        </div>
+                        <div class="soft-card p-3.5 rounded-2xl">
+                            <span class="text-xs font-bold block mb-0.5">Multi-Warehouse View</span>
+                            <span class="text-[11px]" style="color: var(--text-secondary);">Monitoring ketersediaan stok tiap lokasi secara bersamaan.</span>
+                        </div>
+                    </div>
+                </div>
 
-    <footer class="text-center py-12 text-slate-400 text-[10px] font-black tracking-[0.5em] uppercase border-t border-slate-100">
-        © 2026 RIKA IRMAWAN • BUILT WITH PRECISION & ANALYTICAL MINDSET
+                <div onclick="openLightbox(this)" 
+                     data-title="Inventory & Warehouse Control Dashboard"
+                     data-impact="Akurasi pemantauan stok harian & deteksi dini stok menipis"
+                     data-desc="Sistem pelacakan mutasi barang masuk/keluar dan saldo stok akhir secara real-time di beberapa lokasi gudang untuk mencegah selisih maupun kekosongan barang."
+                     class="md:col-span-6 order-1 md:order-2 dashboard-frame group cursor-zoom-in aspect-video shadow-lg">
+                    <img src="Screenshot (90).png" 
+                         onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='dashboard-gudang.png';}else{this.src='https://placehold.co/960x540/0f172a/34d399?text=Inventory+%26+Warehouse+Dashboard';}" 
+                         alt="Inventory & Warehouse Control" 
+                         class="w-full h-full object-cover opacity-95 group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent p-4 flex flex-col justify-between">
+                        <div class="flex justify-end">
+                            <span class="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold inline-flex items-center gap-1.5">
+                                <i data-lucide="maximize-2" class="w-3 h-3"></i> Perbesar
+                            </span>
+                        </div>
+                        <span class="text-xs font-bold text-white">Inventory Management System</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard 3: Customer Support -->
+            <div class="project-card glass-card stagger-item p-5 sm:p-7 rounded-3xl grid md:grid-cols-12 gap-6 sm:gap-8 items-center" data-type="bi" style="--stagger-delay: 280ms;">
+                <div onclick="openLightbox(this)" 
+                     data-title="Customer Support & SLA Analytics Dashboard"
+                     data-impact="Transparansi SLA harian & pemetaan kendala utama pelanggan"
+                     data-desc="Dashboard evaluasi performa tim layanan pelanggan berdasarkan kecepatan respon (SLA), rasio tiket selesai, serta kategori keluhan terbanyak."
+                     class="md:col-span-6 dashboard-frame group cursor-zoom-in aspect-video shadow-lg">
+                    <img src="Screenshot (89).png" 
+                         onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='dashboard-cs.png';}else{this.src='https://placehold.co/960x540/0f172a/fb7185?text=Customer+Support+Analytics';}" 
+                         alt="Customer Support Monitoring" 
+                         class="w-full h-full object-cover opacity-95 group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent p-4 flex flex-col justify-between">
+                        <div class="flex justify-end">
+                            <span class="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold inline-flex items-center gap-1.5">
+                                <i data-lucide="maximize-2" class="w-3 h-3"></i> Perbesar
+                            </span>
+                        </div>
+                        <span class="text-xs font-bold text-white">Service Quality &amp; SLA Analytics</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-6 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full soft-card text-[11px] font-bold" style="color: var(--accent);">Operations BI</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 text-[11px] font-bold">SLA Terukur</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold">Customer Support Monitoring</h3>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+                        Analisis performa tim pelayanan pelanggan berdasarkan kecepatan respon, rasio penyelesaian tiket, dan tingkat kepuasan pengguna.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="soft-card p-3.5 rounded-2xl">
+                            <span class="text-xs font-bold block mb-0.5">SLA &amp; Response Time</span>
+                            <span class="text-[11px]" style="color: var(--text-secondary);">Monitoring durasi penanganan tiket untuk menjaga standar mutu.</span>
+                        </div>
+                        <div class="soft-card p-3.5 rounded-2xl">
+                            <span class="text-xs font-bold block mb-0.5">Root-Cause Breakdown</span>
+                            <span class="text-[11px]" style="color: var(--text-secondary);">Pengelompokan topik kendala teratas untuk perbaikan sistem.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Daftar Live Web Projects -->
+        <div class="grid md:grid-cols-3 gap-5" id="webProjectsContainer">
+            <a href="https://irmaone-r.github.io/adventure/" target="_blank" rel="noopener noreferrer"
+               class="project-card glass-card tilt-card stagger-item p-6 sm:p-7 rounded-3xl flex flex-col justify-between group" data-type="web" style="--stagger-delay: 80ms;">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-11 h-11 rounded-2xl soft-card flex items-center justify-center">
+                            <i data-lucide="mountain" class="w-5 h-5 text-emerald-500"></i>
+                        </div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Multi-User Sync
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-2">Papandayan Tracker</h3>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+                        Aplikasi pelacakan tabungan bersama &amp; manajemen budget ekspedisi (Rp3.000.000) dengan sinkronisasi cloud real-time, milestone pos pendakian, dan rekap otomatis ke WhatsApp.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t flex items-center justify-between text-xs font-bold" style="border-color: var(--border-color); color: var(--accent);">
+                    <span>Buka Aplikasi Tracker</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                </div>
+            </a>
+
+            <a href="https://ramadhan-ra-2026.vercel.app/" target="_blank" rel="noopener noreferrer"
+               class="project-card glass-card tilt-card stagger-item p-6 sm:p-7 rounded-3xl flex flex-col justify-between group" data-type="web" style="--stagger-delay: 160ms;">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-11 h-11 rounded-2xl soft-card flex items-center justify-center">
+                            <i data-lucide="calendar-check" class="w-5 h-5" style="color: var(--accent);"></i>
+                        </div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full soft-card" style="color: var(--accent);">Live Web App</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-2">Ramadhan RA Portal</h3>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+                        Sistem pelacakan dan monitoring aktivitas ibadah personal berbasis web dengan kalkulasi progres otomatis.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t flex items-center justify-between text-xs font-bold" style="border-color: var(--border-color); color: var(--accent);">
+                    <span>Buka Aplikasi Web</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                </div>
+            </a>
+
+            <a href="https://ramadhan-group.vercel.app/" target="_blank" rel="noopener noreferrer"
+               class="project-card glass-card tilt-card stagger-item p-6 sm:p-7 rounded-3xl flex flex-col justify-between group" data-type="web" style="--stagger-delay: 240ms;">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-11 h-11 rounded-2xl soft-card flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5 text-emerald-500"></i>
+                        </div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Real-Time Sync
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-2">Khatam Hub Group</h3>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+                        Platform kolaborasi grup untuk memantau pencapaian target bacaan bersama secara real-time dari berbagai perangkat.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t flex items-center justify-between text-xs font-bold" style="border-color: var(--border-color); color: var(--accent);">
+                    <span>Buka Dashboard Grup</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section 4: Kontak & Kolaborasi -->
+    <section id="kontak" class="max-w-5xl mx-auto px-5 mb-16 reveal">
+        <div class="glass-card rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
+            <span class="text-xs uppercase tracking-[0.25em] font-extrabold" style="color: var(--accent);">Let's Connect</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-2 mb-3">
+                Tertarik Membangun <span class="font-serif-editorial italic font-normal">Sistem Serupa?</span>
+            </h2>
+            <p class="text-xs sm:text-base max-w-xl mx-auto mb-8 leading-relaxed" style="color: var(--text-secondary);">
+                Terbuka untuk peluang karier, konsultasi perapian database spreadsheet, otomatisasi laporan, maupun pembuatan dashboard kustom untuk bisnis Anda.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-xl mx-auto mb-7">
+                <a href="https://wa.me/6281214059632?text=Halo%20Rika!%20Saya%20melihat%20portofolio%20Data%20%26%20Dashboard%20Anda%20dan%20tertarik%20untuk%20berdiskusi." target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto flex-1 py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shadow-md transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    Diskusi via WhatsApp
+                </a>
+                <a href="mailto:rikairmawan03@gmail.com"
+                   class="w-full sm:w-auto flex-1 py-3.5 px-6 rounded-full primary-btn text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shadow-md">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    Kirim Email Bisnis
+                </a>
+            </div>
+
+            <!-- Koneksi ke Creator Media Kit -->
+            <div class="pt-5 border-t" style="border-color: var(--border-color);">
+                <a href="creator.html" class="inline-flex items-center gap-1.5 text-xs font-semibold hover:underline" style="color: var(--text-secondary);">
+                    <span>Mencari sisi Beauty &amp; Lifestyle Creator (@rikairma_one)?</span>
+                    <span class="font-bold" style="color: var(--accent);">Buka Creator Media Kit &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t py-8 px-5 text-center text-xs" style="border-color: var(--border-color); color: var(--text-secondary);">
+        <p class="font-extrabold text-sm mb-1" style="color: var(--text-primary);">Rika Irmawan</p>
+        <p>&copy; 2026 Data Automation &amp; Dashboard Specialist &bull; Built with Analytical Precision</p>
     </footer>
 
-    <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Lightbox Modal untuk Zoom Gambar Dashboard -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8" onclick="closeLightbox()">
+        <div class="max-w-5xl w-full bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-800">
+                <div>
+                    <span id="lbImpact" class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider block"></span>
+                    <h3 id="lbTitle" class="text-sm sm:text-lg font-extrabold text-white"></h3>
+                </div>
+                <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center cursor-pointer transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="bg-black flex items-center justify-center max-h-[68vh] overflow-hidden">
+                <img id="lbImage" src="" alt="Dashboard Preview" class="w-full h-auto max-h-[68vh] object-contain">
+            </div>
+            <div class="px-5 sm:px-6 py-4 bg-slate-900 text-slate-300 text-xs sm:text-sm">
+                <p id="lbDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 primary-btn px-5 py-2.5 rounded-full text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        Email rikairmawan03@gmail.com berhasil disalin!
+    </div>
+
     <script>
-        // Inisialisasi AOS (Animate on Scroll)
-        AOS.init({
-            duration: 1000,
-            once: true,
-            offset: 100
+        lucide.createIcons();
+
+        // 1. Live 3-Theme Switcher
+        function setTheme(theme) {
+            if (theme === 'default') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+            ['default', 'obsidian', 'emerald'].forEach(t => {
+                const btn = document.getElementById('theme-' + t);
+                if (t === theme) {
+                    btn.classList.add('ring-2', 'ring-offset-1', 'ring-blue-500');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-1', 'ring-blue-500');
+                }
+            });
+        }
+
+        // 2. Typing Role Animation
+        const roles = [
+            "Data Automation Specialist",
+            "BI Dashboard Designer",
+            "Spreadsheet Architect",
+            "Operations Data Analyst"
+        ];
+        let roleIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typingRole');
+
+        function typeLoop() {
+            const word = roles[roleIdx];
+            if (isDeleting) {
+                typingEl.textContent = word.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                typingEl.textContent = word.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            let delay = isDeleting ? 40 : 80;
+            if (!isDeleting && charIdx === word.length) {
+                delay = 1900;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                roleIdx = (roleIdx + 1) % roles.length;
+                delay = 350;
+            }
+            setTimeout(typeLoop, delay);
+        }
+        setTimeout(typeLoop, 800);
+
+        // 3. Scroll Progress, Parallax & Staggered Scroll-Reveal
+        const heroPhoto = document.getElementById('heroPhotoParallax');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+
+            if (heroPhoto && scrollTop < 550) {
+                heroPhoto.style.transform = `translateY(${scrollTop * 0.1}px)`;
+            }
+        }, { passive: true });
+
+        function activateSection(section) {
+            section.classList.add('active');
+            section.querySelectorAll('.count-up').forEach(counter => {
+                if (counter.dataset.animated === "true") return;
+                counter.dataset.animated = "true";
+                const target = parseFloat(counter.dataset.target);
+                const suffix = counter.dataset.suffix || '';
+                const decimals = parseInt(counter.dataset.decimals || 0);
+                const duration = 1600;
+                const startTime = performance.now();
+
+                function tick(now) {
+                    const p = Math.min((now - startTime) / duration, 1);
+                    const ease = 1 - Math.pow(1 - p, 3);
+                    const val = (target * ease).toFixed(decimals).replace('.', ',');
+                    counter.textContent = val + suffix;
+                    if (p < 1) requestAnimationFrame(tick);
+                    else counter.textContent = target.toFixed(decimals).replace('.', ',') + suffix;
+                }
+                requestAnimationFrame(tick);
+            });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) activateSection(entry.target);
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 4. Interactive 3D Tilt Card
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rx = ((y - rect.height / 2) / (rect.height / 2)) * -4.5;
+                const ry = ((x - rect.width / 2) / (rect.width / 2)) * 4.5;
+                card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+            });
         });
+
+        // 5. Filter Proyek (All / BI Dashboards / Web Apps)
+        function filterProjects(type, btnEl) {
+            document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+                btn.className = 'proj-filter-btn glass-card px-4 py-2 rounded-full text-xs font-bold cursor-pointer';
+            });
+            btnEl.className = 'proj-filter-btn primary-btn px-4 py-2 rounded-full text-xs font-bold cursor-pointer';
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                if (type === 'all' || card.dataset.type === type) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 6. Lightbox Zoom Preview
+        function openLightbox(cardEl) {
+            const img = cardEl.querySelector('img');
+            document.getElementById('lbImage').src = img.src;
+            document.getElementById('lbTitle').textContent = cardEl.dataset.title || '';
+            document.getElementById('lbImpact').textContent = cardEl.dataset.impact || '';
+            document.getElementById('lbDesc').textContent = cardEl.dataset.desc || '';
+
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // 7. Copy Email Bisnis
+        function copyEmail() {
+            const temp = document.createElement('input');
+            temp.value = 'rikairmawan03@gmail.com';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        }
     </script>
 </body>
 </html>
