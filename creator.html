@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rika Irmawan (@rikairma_one) — Creator Media Kit</title>
+    <title>Rika Irmawan (@rikairma_one) — Interactive Creator Media Kit</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display (Editorial Serif) & DM Sans (Clean Sans) -->
+    <!-- Google Fonts: Playfair Display & DM Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -16,14 +16,6 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        cream: '#FAF7F4',
-                        sand: '#F2ECE6',
-                        latte: '#E4D8CE',
-                        espresso: '#2C221E',
-                        mocha: '#6E5A52',
-                        roseclay: '#B87A76',
-                    },
                     fontFamily: {
                         serif: ['"Playfair Display"', 'Georgia', 'serif'],
                         sans: ['"DM Sans"', 'sans-serif'],
@@ -33,315 +25,932 @@
         }
     </script>
     <style>
-        body {
-            background-color: #FAF7F4;
-            color: #2C221E;
-            font-family: 'DM Sans', sans-serif;
+        /* Variabel Tema Dinamis (Bisa diganti real-time lewat tombol di atas!) */
+        :root {
+            --bg-main: #FAF7F4;
+            --bg-card: rgba(242, 236, 230, 0.72);
+            --bg-glass: rgba(255, 255, 255, 0.78);
+            --border-color: rgba(228, 216, 206, 0.85);
+            --text-primary: #2C221E;
+            --text-secondary: #6E5A52;
+            --accent: #B87A76;
+            --btn-bg: #2C221E;
+            --btn-text: #FAF7F4;
+            --orb-1: rgba(184, 122, 118, 0.16);
+            --orb-2: rgba(228, 216, 206, 0.45);
         }
-        /* Bingkai foto melengkung ala editorial majalah */
+
+        [data-theme="dark"] {
+            --bg-main: #181311;
+            --bg-card: rgba(38, 30, 27, 0.78);
+            --bg-glass: rgba(46, 36, 32, 0.75);
+            --border-color: rgba(92, 71, 62, 0.45);
+            --text-primary: #FAF7F4;
+            --text-secondary: #C8B8B0;
+            --accent: #E29D87;
+            --btn-bg: #FAF7F4;
+            --btn-text: #181311;
+            --orb-1: rgba(226, 157, 135, 0.14);
+            --orb-2: rgba(92, 71, 62, 0.25);
+        }
+
+        [data-theme="sage"] {
+            --bg-main: #F6F8F5;
+            --bg-card: rgba(232, 241, 230, 0.75);
+            --bg-glass: rgba(255, 255, 255, 0.82);
+            --border-color: rgba(185, 209, 179, 0.75);
+            --text-primary: #232E22;
+            --text-secondary: #536651;
+            --accent: #C96A85;
+            --btn-bg: #2E422C;
+            --btn-text: #F6F8F5;
+            --orb-1: rgba(201, 106, 133, 0.14);
+            --orb-2: rgba(185, 209, 179, 0.35);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Floating Orbs di Latar Belakang */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(75px);
+            z-index: -1;
+            pointer-events: none;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+            transition: background 0.6s ease;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0px, 0px) scale(1); }
+            100% { transform: translate(25px, -35px) scale(1.08); }
+        }
+
+        /* Bingkai Foto Arch Editorial + Animasi Hover */
         .arch-frame {
-            border-radius: 140px 140px 24px 24px;
+            border-radius: 150px 150px 26px 26px;
+        }
+
+        /* Kartu Kaca Interaktif dengan 3D Tilt */
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            transition: transform 0.25s ease, box-shadow 0.35s ease, background 0.5s ease, border-color 0.5s ease;
+            transform-style: preserve-3d;
+        }
+        .glass-card:hover {
+            box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.12);
+        }
+
+        .soft-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Animasi Scroll-Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animasi Progress Bar */
+        .progress-fill {
+            width: 0%;
+            transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Shimmer Button Effect */
+        .btn-primary {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, opacity 0.3s ease, background-color 0.45s ease, color 0.45s ease;
+        }
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+            animation: shimmer 3.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            40%, 100% { left: 160%; }
+        }
+
+        /* Marquee Berjalan Halus */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 24s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
     </style>
 </head>
-<body class="antialiased selection:bg-roseclay/20 selection:text-espresso">
+<body class="antialiased selection:opacity-90">
 
-    <!-- Navbar Minimalis -->
-    <nav class="sticky top-0 z-50 bg-cream/85 backdrop-blur-md border-b border-latte/60">
-        <div class="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="#" class="font-serif italic text-xl font-semibold tracking-wide text-espresso">
+    <!-- Ambient Orbs -->
+    <div class="ambient-orb w-72 h-72 top-12 -left-16" style="background: var(--orb-1);"></div>
+    <div class="ambient-orb w-80 h-80 bottom-20 -right-16" style="background: var(--orb-2); animation-delay: -5s;"></div>
+
+    <!-- Scroll Progress Bar Paling Atas -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] z-[60] transition-all duration-150" style="width: 0%; background-color: var(--accent);"></div>
+
+    <!-- Navbar Interaktif + Live Theme Switcher -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md border-b transition-colors duration-500" style="background: var(--bg-glass); border-color: var(--border-color);">
+        <div class="max-w-4xl mx-auto px-5 py-3.5 flex items-center justify-between gap-3">
+            <a href="#" class="font-serif italic text-xl font-semibold tracking-wide">
                 Rika Irmawan.
             </a>
-            <div class="flex items-center gap-5 text-xs sm:text-sm font-medium text-mocha">
-                <a href="#insight" class="hover:text-espresso transition">Insight</a>
-                <a href="#konten" class="hover:text-espresso transition">Konten</a>
-                <a href="#collab" class="hover:text-espresso transition">Kolaborasi</a>
-                <a href="index.html" class="hidden sm:inline-flex items-center gap-1 text-roseclay hover:text-espresso transition">
-                    Work/IT <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+
+            <!-- Live Theme Switcher (Bagus banget dipamerin pas rekam video!) -->
+            <div class="flex items-center gap-1.5 p-1 rounded-full border" style="background: var(--bg-card); border-color: var(--border-color);" title="Ganti Tema Tampilan">
+                <button onclick="setSiteTheme('cream')" id="btn-cream" class="w-6 h-6 rounded-full bg-[#FAF7F4] border-2 border-[#B87A76] shadow-sm transition transform hover:scale-110 cursor-pointer" aria-label="Tema Cream"></button>
+                <button onclick="setSiteTheme('dark')" id="btn-dark" class="w-6 h-6 rounded-full bg-[#181311] border border-[#5C473E] shadow-sm transition transform hover:scale-110 cursor-pointer" aria-label="Tema Dark"></button>
+                <button onclick="setSiteTheme('sage')" id="btn-sage" class="w-6 h-6 rounded-full bg-gradient-to-tr from-[#B9D1B3] to-[#F6B8C8] border border-white shadow-sm transition transform hover:scale-110 cursor-pointer" aria-label="Tema Sage Pink"></button>
+            </div>
+
+            <div class="hidden md:flex items-center gap-5 text-xs font-medium" style="color: var(--text-secondary);">
+                <a href="#insight" class="hover:opacity-75 transition">Insight</a>
+                <a href="#karya" class="hover:opacity-75 transition">Karya</a>
+                <a href="#estimator" class="hover:opacity-75 transition">Paket Collab</a>
+                <a href="#faq" class="hover:opacity-75 transition">Alur &amp; FAQ</a>
+                <a href="#jasa-web" class="font-semibold flex items-center gap-1" style="color: var(--accent);">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Jasa Web
                 </a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="max-w-3xl mx-auto px-6 pt-10 pb-14">
-        <div class="flex flex-col sm:flex-row items-center gap-8 sm:gap-10">
+    <header class="max-w-4xl mx-auto px-5 pt-10 pb-12">
+        <div class="flex flex-col sm:flex-row items-center gap-8 sm:gap-11">
             
-            <!-- Slot Foto Profil -->
-            <div class="w-44 sm:w-52 shrink-0">
-                <div class="arch-frame overflow-hidden bg-sand border border-latte p-1.5 shadow-sm">
+            <!-- Foto Profil dengan Bingkai Arch & Floating Badge -->
+            <div class="relative w-48 sm:w-56 shrink-0 group">
+                <div class="arch-frame overflow-hidden p-1.5 shadow-lg transition-transform duration-500 group-hover:scale-[1.02]" style="background: var(--bg-card); border: 1px solid var(--border-color);">
                     <img src="profil-rika.jpg" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/400x500/E4D8CE/2C221E?text=Foto+Rika';" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x520/E4D8CE/2C221E?text=Rika+Irmawan';" 
                          alt="Rika Irmawan" 
-                         class="w-full h-56 sm:h-64 object-cover arch-frame">
+                         class="w-full h-60 sm:h-68 object-cover arch-frame">
+                </div>
+                <!-- Floating Live Badge -->
+                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1.5 rounded-full shadow-md text-[11px] font-semibold flex items-center gap-1.5 glass-card">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 -ml-3.5"></span>
+                    Open for Collaboration
                 </div>
             </div>
 
             <!-- Intro & Bio -->
-            <div class="text-center sm:text-left flex-1">
-                <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-roseclay font-semibold mb-3">
-                    <span class="w-1.5 h-1.5 rounded-full bg-roseclay"></span>
-                    Creator Media Kit &bull; 2026
+            <div class="text-center sm:text-left flex-1 mt-2 sm:mt-0">
+                <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-bold mb-2.5" style="color: var(--accent);">
+                    <span>Interactive Media Kit &bull; 2026</span>
                 </div>
 
-                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso leading-tight mb-2">
-                    Rika <span class="italic font-normal text-mocha">Irmawan</span>
+                <h1 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight mb-2">
+                    Rika <span class="italic font-normal" style="color: var(--text-secondary);">Irmawan</span>
                 </h1>
-                <p class="text-xs sm:text-sm font-medium text-mocha mb-4">
-                    @rikairma_one &mdash; Daily Beauty, Hijab & Lifestyle
+
+                <!-- Efek Ketik Dinamis (Typing Text) -->
+                <p class="text-xs sm:text-sm font-semibold mb-3.5 h-5" style="color: var(--accent);">
+                    @rikairma_one &mdash; <span id="typingRole">Daily Beauty & Hijab Creator</span><span class="animate-pulse">|</span>
                 </p>
 
-                <p class="text-sm text-mocha/90 leading-relaxed mb-6">
-                    Berbagi keseharian seputar eksplorasi <em>beginner makeup</em>, gaya hijab praktis, dan keseimbangan hidup sebagai anak data. Menghadirkan ulasan produk yang jujur, hangat, dan mudah diikuti.
+                <p class="text-sm leading-relaxed mb-6 opacity-90" style="color: var(--text-secondary);">
+                    Menggabungkan estetika <em>beginner beauty &amp; hijab lifestyle</em> dengan ketelitian analisis data. Membantu brand tampil dekat dengan audiens muda melalui ulasan yang hangat, jujur, dan visual yang memikat.
                 </p>
 
-                <!-- Tombol Aksi -->
-                <div class="flex flex-col sm:flex-row items-center gap-2.5">
-                    <a href="https://wa.me/6285924045433?text=Halo%20Rika,%20saya%20tertarik%20untuk%20kerja%20sama%20(endorsement/collab)%20di%20Instagram%20@rikairma_one." 
+                <!-- Tombol Aksi Cepat -->
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                    <a href="https://wa.me/6285924045433?text=Halo%20Rika,%20saya%20tertarik%20kerja%20sama%20setelah%20lihat%20Interactive%20Media%20Kit%20kamu!" 
                        target="_blank"
-                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium hover:bg-mocha transition">
+                       class="btn-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-semibold shadow-md">
                         <i data-lucide="message-circle" class="w-4 h-4"></i>
                         WhatsApp Business
                     </a>
-                    <a href="mailto:rikairmawan03@gmail.com?subject=Endorsement%20Inquiry%20-%20@rikairma_one" 
-                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-transparent border border-espresso/25 text-espresso text-xs sm:text-sm font-medium hover:bg-sand transition">
-                        <i data-lucide="mail" class="w-4 h-4 text-roseclay"></i>
-                        Email Inquiry
-                    </a>
+                    <button onclick="copyText('rikairmawan03@gmail.com', 'Email bisnis berhasil disalin!')" 
+                            class="glass-card inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-xs sm:text-sm font-medium hover:opacity-80 cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4" style="color: var(--accent);"></i>
+                        Salin Email
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Garis Pemisah Halus -->
-    <div class="max-w-3xl mx-auto px-6"><hr class="border-latte/70"></div>
+    <!-- Running Marquee Strip -->
+    <div class="border-y py-2.5 overflow-hidden my-2" style="background: var(--bg-card); border-color: var(--border-color);">
+        <div class="marquee-track text-[11px] uppercase tracking-[0.2em] font-semibold flex items-center gap-8" style="color: var(--text-secondary);">
+            <span>✦ 21,7K+ Organic Followers</span>
+            <span>✦ 72,6K+ Monthly Views (+388% Growth)</span>
+            <span>✦ Beginner Makeup & Hijab</span>
+            <span>✦ Data Enthusiast & AI Creator</span>
+            <span>✦ High Engagement Audience (18–34 Thn)</span>
+            <!-- Duplikat untuk loop mulus -->
+            <span>✦ 21,7K+ Organic Followers</span>
+            <span>✦ 72,6K+ Monthly Views (+388% Growth)</span>
+            <span>✦ Beginner Makeup & Hijab</span>
+            <span>✦ Data Enthusiast & AI Creator</span>
+            <span>✦ High Engagement Audience (18–34 Thn)</span>
+        </div>
+    </div>
 
-    <!-- Statistik & Demografi -->
-    <section id="insight" class="max-w-3xl mx-auto px-6 py-12">
+    <!-- Statistik & Demografi (Animated Count-Up + 3D Tilt) -->
+    <section id="insight" class="max-w-4xl mx-auto px-5 py-12 reveal">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
             <div>
-                <span class="text-[11px] uppercase tracking-[0.16em] text-roseclay font-semibold">Audience Insights</span>
-                <h2 class="font-serif text-2xl font-semibold text-espresso mt-0.5">Jangkauan & Demografi</h2>
+                <span class="text-[11px] uppercase tracking-[0.16em] font-bold" style="color: var(--accent);">Live Analytics</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold mt-0.5">Jangkauan &amp; Performa</h2>
             </div>
-            <p class="text-xs text-mocha">Data organik (IG Professional Dashboard)</p>
+            <button onclick="openInsightModal()" class="text-xs px-3.5 py-1.5 rounded-full soft-card inline-flex items-center gap-1.5 font-semibold hover:opacity-80 transition cursor-pointer self-start sm:self-auto" style="color: var(--accent);">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                Verifikasi Dashboard IG
+            </button>
         </div>
 
-        <!-- 4 Metrik Utama -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
-            <div class="bg-sand/60 p-4 rounded-2xl border border-latte/70">
-                <p class="text-xs text-mocha mb-1">Pengikut</p>
-                <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">21,7K+</p>
-                <p class="text-[11px] text-roseclay font-medium mt-1">+232 Net Growth</p>
+        <!-- 4 Kartu Metrik dengan Animasi Hitung Otomatis -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 mb-6" id="metricsGrid">
+            <div class="glass-card tilt-card p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium" style="color: var(--text-secondary);">Pengikut</span>
+                    <i data-lucide="users" class="w-4 h-4" style="color: var(--accent);"></i>
+                </div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold count-up" data-target="21.7" data-suffix="K+" data-decimals="1">0</p>
+                <p class="text-[11px] font-semibold mt-1" style="color: var(--accent);">+232 Net Growth</p>
             </div>
 
-            <div class="bg-sand/60 p-4 rounded-2xl border border-latte/70">
-                <p class="text-xs text-mocha mb-1">Tayangan / Bln</p>
-                <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">72,6K+</p>
-                <p class="text-[11px] text-roseclay font-medium mt-1">+388,1% Growth</p>
+            <div class="glass-card tilt-card p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium" style="color: var(--text-secondary);">Tayangan / Bln</span>
+                    <i data-lucide="trending-up" class="w-4 h-4" style="color: var(--accent);"></i>
+                </div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold count-up" data-target="72.6" data-suffix="K+" data-decimals="1">0</p>
+                <p class="text-[11px] font-semibold mt-1" style="color: var(--accent);">+388,1% Growth</p>
             </div>
 
-            <div class="bg-sand/60 p-4 rounded-2xl border border-latte/70">
-                <p class="text-xs text-mocha mb-1">Top Views</p>
-                <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">34,6K</p>
-                <p class="text-[11px] text-mocha/80 mt-1">1,1K–2,1K Likes / post</p>
+            <div class="glass-card tilt-card p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium" style="color: var(--text-secondary);">Top Views</span>
+                    <i data-lucide="play-circle" class="w-4 h-4" style="color: var(--accent);"></i>
+                </div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold count-up" data-target="34.6" data-suffix="K" data-decimals="1">0</p>
+                <p class="text-[11px] mt-1" style="color: var(--text-secondary);">1,1K–2,1K Likes / post</p>
             </div>
 
-            <div class="bg-sand/60 p-4 rounded-2xl border border-latte/70">
-                <p class="text-xs text-mocha mb-1">Lokasi Utama</p>
-                <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">95,6%</p>
-                <p class="text-[11px] text-mocha/80 mt-1">Indonesia</p>
+            <div class="glass-card tilt-card p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium" style="color: var(--text-secondary);">Indonesia</span>
+                    <i data-lucide="map-pin" class="w-4 h-4" style="color: var(--accent);"></i>
+                </div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold count-up" data-target="95.6" data-suffix="%" data-decimals="1">0</p>
+                <p class="text-[11px] mt-1" style="color: var(--text-secondary);">Audiens Lokal Aktif</p>
             </div>
         </div>
 
         <!-- Detail Usia & Kecocokan Brand -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="bg-white/70 p-5 rounded-2xl border border-latte/70">
-                <h3 class="text-xs uppercase tracking-wider font-bold text-espresso mb-4">Rentang Usia Audiens</h3>
-                <div class="space-y-3 text-xs">
+            <div class="glass-card p-6 rounded-2xl">
+                <h3 class="text-xs uppercase tracking-wider font-bold mb-4">Rentang Usia Audiens</h3>
+                <div class="space-y-3.5 text-xs">
                     <div>
-                        <div class="flex justify-between text-espresso font-medium mb-1">
+                        <div class="flex justify-between font-semibold mb-1.5">
                             <span>25 – 34 Tahun (Usia Produktif)</span>
                             <span>55,6%</span>
                         </div>
-                        <div class="w-full bg-sand h-1.5 rounded-full overflow-hidden">
-                            <div class="bg-espresso h-full rounded-full" style="width: 55.6%"></div>
+                        <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-card);">
+                            <div class="progress-fill h-full rounded-full" data-width="55.6%" style="background-color: var(--text-primary);"></div>
                         </div>
                     </div>
                     <div>
-                        <div class="flex justify-between text-espresso font-medium mb-1">
+                        <div class="flex justify-between font-semibold mb-1.5">
                             <span>18 – 24 Tahun (Gen-Z / Mahasiswa)</span>
                             <span>25,9%</span>
                         </div>
-                        <div class="w-full bg-sand h-1.5 rounded-full overflow-hidden">
-                            <div class="bg-roseclay h-full rounded-full" style="width: 25.9%"></div>
+                        <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-card);">
+                            <div class="progress-fill h-full rounded-full" data-width="25.9%" style="background-color: var(--accent);"></div>
                         </div>
                     </div>
                     <div>
-                        <div class="flex justify-between text-mocha mb-1">
+                        <div class="flex justify-between mb-1.5" style="color: var(--text-secondary);">
                             <span>35 – 44 Tahun</span>
                             <span>13,8%</span>
                         </div>
-                        <div class="w-full bg-sand h-1.5 rounded-full overflow-hidden">
-                            <div class="bg-mocha/50 h-full rounded-full" style="width: 13.8%"></div>
+                        <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-card);">
+                            <div class="progress-fill h-full rounded-full opacity-60" data-width="13.8%" style="background-color: var(--text-secondary);"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-white/70 p-5 rounded-2xl border border-latte/70 flex flex-col justify-between">
+            <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
                 <div>
-                    <h3 class="text-xs uppercase tracking-wider font-bold text-espresso mb-2.5">Karakteristik Audiens</h3>
-                    <p class="text-xs text-mocha leading-relaxed mb-4">
-                        Sebanyak <strong>81,5% audiens berada di rentang usia 18–34 tahun</strong> dengan interaksi tinggi (<em>high engagement</em>) di setiap unggahan. Ideal untuk kampanye produk harian yang <em>relatable</em>.
+                    <h3 class="text-xs uppercase tracking-wider font-bold mb-2.5">Karakteristik &amp; Daya Beli</h3>
+                    <p class="text-xs leading-relaxed mb-4" style="color: var(--text-secondary);">
+                        Sebanyak <strong>81,5% audiens berada di rentang usia 18–34 tahun</strong>—kelompok usia dengan daya beli aktif untuk produk kecantikan harian, fesyen hijab, F&amp;B, hingga aplikasi digital.
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                    <span class="px-2.5 py-1 rounded-full bg-sand text-espresso text-[11px] font-medium">Daily Skincare & Makeup</span>
-                    <span class="px-2.5 py-1 rounded-full bg-sand text-espresso text-[11px] font-medium">Hijab & Fashion</span>
-                    <span class="px-2.5 py-1 rounded-full bg-sand text-espresso text-[11px] font-medium">Lifestyle & F&B</span>
-                    <span class="px-2.5 py-1 rounded-full bg-sand text-espresso text-[11px] font-medium">Tech & Productivity</span>
+                    <span class="px-3 py-1 rounded-full soft-card text-[11px] font-medium">Daily Skincare &amp; Makeup</span>
+                    <span class="px-3 py-1 rounded-full soft-card text-[11px] font-medium">Hijab &amp; Fashion</span>
+                    <span class="px-3 py-1 rounded-full soft-card text-[11px] font-medium">Lifestyle &amp; F&amp;B</span>
+                    <span class="px-3 py-1 rounded-full soft-card text-[11px] font-medium">Tech &amp; Productivity</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Garis Pemisah Halus -->
-    <div class="max-w-3xl mx-auto px-6"><hr class="border-latte/70"></div>
-
     <!-- Pilar Konten -->
-    <section id="konten" class="max-w-3xl mx-auto px-6 py-12">
+    <section id="konten" class="max-w-4xl mx-auto px-5 py-10 reveal">
         <div class="mb-7">
-            <span class="text-[11px] uppercase tracking-[0.16em] text-roseclay font-semibold">Content Direction</span>
-            <h2 class="font-serif text-2xl font-semibold text-espresso mt-0.5">Pilar Konten Utama</h2>
+            <span class="text-[11px] uppercase tracking-[0.16em] font-bold" style="color: var(--accent);">Content Pillars</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold mt-0.5">Gaya &amp; Pilar Konten</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="p-5 rounded-2xl bg-white/70 border border-latte/70">
-                <span class="font-serif italic text-lg text-roseclay block mb-2">01.</span>
-                <h3 class="font-semibold text-sm text-espresso mb-1.5">Beginner Beauty & Hijab</h3>
-                <p class="text-xs text-mocha leading-relaxed">
-                    Tutorial makeup simpel yang mudah ditiru pemula, <em>honest first impression</em> produk lokal, dan inspirasi hijab sehari-hari.
+            <div class="glass-card tilt-card p-6 rounded-2xl group">
+                <div class="w-10 h-10 rounded-xl soft-card flex items-center justify-center mb-4 transition-transform group-hover:rotate-6">
+                    <i data-lucide="sparkles" class="w-5 h-5" style="color: var(--accent);"></i>
+                </div>
+                <h3 class="font-semibold text-base mb-1.5">01. Beginner Beauty</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                    Eksplorasi makeup yang ramah pemula, transisi estetik, dan ulasan jujur produk lokal yang mudah diikuti penonton.
                 </p>
             </div>
 
-            <div class="p-5 rounded-2xl bg-white/70 border border-latte/70">
-                <span class="font-serif italic text-lg text-roseclay block mb-2">02.</span>
-                <h3 class="font-semibold text-sm text-espresso mb-1.5">Aesthetic Daily & GRWM</h3>
-                <p class="text-xs text-mocha leading-relaxed">
-                    Potret keseharian bernuansa hangat, <em>Get Ready With Me</em> sebelum beraktivitas, serta rekomendasi barang favorit.
+            <div class="glass-card tilt-card p-6 rounded-2xl group">
+                <div class="w-10 h-10 rounded-xl soft-card flex items-center justify-center mb-4 transition-transform group-hover:rotate-6">
+                    <i data-lucide="camera" class="w-5 h-5" style="color: var(--accent);"></i>
+                </div>
+                <h3 class="font-semibold text-base mb-1.5">02. Hijab &amp; Daily Aesthetic</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                    Inspirasi gaya hijab praktis sehari-hari, GRWM sebelum beraktivitas, serta potret <em>flatlay</em> bernuansa hangat.
                 </p>
             </div>
 
-            <div class="p-5 rounded-2xl bg-white/70 border border-latte/70">
-                <span class="font-serif italic text-lg text-roseclay block mb-2">03.</span>
-                <h3 class="font-semibold text-sm text-espresso mb-1.5">Tech Girl & Productivity</h3>
-                <p class="text-xs text-mocha leading-relaxed">
-                    Sisi profesional sebagai <em>Data Enthusiast</em>—cocok untuk produk penunjang kerja, aplikasi digital, dan gaya hidup modern.
+            <div class="glass-card tilt-card p-6 rounded-2xl group">
+                <div class="w-10 h-10 rounded-xl soft-card flex items-center justify-center mb-4 transition-transform group-hover:rotate-6">
+                    <i data-lucide="laptop" class="w-5 h-5" style="color: var(--accent);"></i>
+                </div>
+                <h3 class="font-semibold text-base mb-1.5">03. Tech &amp; Productivity</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                    Sisi profesional sebagai <em>Data Enthusiast</em>—ideal untuk produk penunjang kerja, gadget, dan layanan digital.
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- Garis Pemisah Halus -->
-    <div class="max-w-3xl mx-auto px-6"><hr class="border-latte/70"></div>
-
-    <!-- Layanan Kerja Sama -->
-    <section id="collab" class="max-w-3xl mx-auto px-6 py-12">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
+    <!-- Selected Works / Galeri Karya Pilihan dengan Filter Interaktif -->
+    <section id="karya" class="max-w-4xl mx-auto px-5 py-12 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-4">
             <div>
-                <span class="text-[11px] uppercase tracking-[0.16em] text-roseclay font-semibold">Collaboration</span>
-                <h2 class="font-serif text-2xl font-semibold text-espresso mt-0.5">Bentuk Kerja Sama</h2>
-            </div>
-            <span class="text-xs font-medium text-roseclay bg-roseclay/10 px-3 py-1 rounded-full self-start sm:self-auto">
-                Open Paid Endorse & Barter
-            </span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
-            <div class="p-4 rounded-2xl bg-sand/50 border border-latte/70 flex items-start gap-3.5">
-                <div class="p-2 rounded-xl bg-white border border-latte text-espresso shrink-0 mt-0.5">
-                    <i data-lucide="film" class="w-4 h-4"></i>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-sm text-espresso">Instagram Reels (15–60s)</h3>
-                    <p class="text-xs text-mocha mt-1 leading-relaxed">
-                        Video vertikal natural (GRWM, tutorial, atau <em>soft-selling</em> review) dengan penyampaian yang ramah.
-                    </p>
-                </div>
+                <span class="text-[11px] uppercase tracking-[0.16em] font-bold" style="color: var(--accent);">Selected Works</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold mt-0.5">Sorotan Konten &amp; Performa</h2>
             </div>
 
-            <div class="p-4 rounded-2xl bg-sand/50 border border-latte/70 flex items-start gap-3.5">
-                <div class="p-2 rounded-xl bg-white border border-latte text-espresso shrink-0 mt-0.5">
-                    <i data-lucide="smartphone" class="w-4 h-4"></i>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-sm text-espresso">Instagram Story (3 Frame)</h3>
-                    <p class="text-xs text-mocha mt-1 leading-relaxed">
-                        <em>Unboxing</em> paket, demo pemakaian langsung, serta penyematan stiker tautan produk.
-                    </p>
-                </div>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-sand/50 border border-latte/70 flex items-start gap-3.5">
-                <div class="p-2 rounded-xl bg-white border border-latte text-espresso shrink-0 mt-0.5">
-                    <i data-lucide="image" class="w-4 h-4"></i>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-sm text-espresso">Photo Feed / Carousel</h3>
-                    <p class="text-xs text-mocha mt-1 leading-relaxed">
-                        Foto produk estetis dengan tone warna hangat yang menyatu dengan <em>feed</em>, lengkap dengan ulasan di <em>caption</em>.
-                    </p>
-                </div>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-sand/50 border border-latte/70 flex items-start gap-3.5">
-                <div class="p-2 rounded-xl bg-white border border-latte text-espresso shrink-0 mt-0.5">
-                    <i data-lucide="repeat" class="w-4 h-4"></i>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-sm text-espresso">Cross-Post Threads</h3>
-                    <p class="text-xs text-mocha mt-1 leading-relaxed">
-                        Opsi tambahan membagikan ulang ulasan atau foto ke akun Threads (@rikairma_one) untuk memperluas jangkauan.
-                    </p>
-                </div>
+            <!-- Filter Kategori Interaktif -->
+            <div class="flex flex-wrap gap-1.5 p-1 rounded-full soft-card self-start sm:self-auto">
+                <button onclick="filterWorks('all', this)" class="work-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer" style="background-color: var(--btn-bg); color: var(--btn-text);">
+                    Semua
+                </button>
+                <button onclick="filterWorks('beauty', this)" class="work-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer" style="color: var(--text-secondary);">
+                    Beauty &amp; Makeup
+                </button>
+                <button onclick="filterWorks('lifestyle', this)" class="work-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer" style="color: var(--text-secondary);">
+                    Hijab &amp; Lifestyle
+                </button>
             </div>
         </div>
 
-        <!-- Kotak Kontak Penutup -->
-        <div class="bg-espresso text-cream rounded-3xl p-7 sm:p-8 text-center">
-            <h3 class="font-serif text-xl sm:text-2xl font-medium mb-2">
-                Mari Berkolaborasi Bersama
-            </h3>
-            <p class="text-xs sm:text-sm text-latte max-w-md mx-auto mb-6 leading-relaxed">
-                Untuk permintaan <em>rate card</em>, pengiriman produk, atau diskusi konsep kampanye, silakan hubungi melalui kontak di bawah ini.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a href="https://wa.me/6285924045433?text=Halo%20Rika,%20boleh%20minta%20info%20rate%20card%20dan%20kerja%20sama%20untuk%20Instagram%20@rikairma_one?" 
-                   target="_blank"
-                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-cream text-espresso text-xs sm:text-sm font-semibold hover:bg-sand transition">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    0859-2404-5433 (WhatsApp)
-                </a>
-                <a href="mailto:rikairmawan03@gmail.com?subject=Business%20Inquiry%20-%20@rikairma_one" 
-                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-latte/30 text-cream text-xs sm:text-sm font-medium hover:bg-white/10 transition">
-                    <i data-lucide="mail" class="w-4 h-4"></i>
-                    rikairmawan03@gmail.com
-                </a>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="worksGrid">
+            <!-- Karya 1: Beauty -->
+            <div class="work-card glass-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="beauty">
+                <div>
+                    <div class="relative h-44 overflow-hidden" style="background: var(--bg-card);">
+                        <img src="karya-lilin.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/2C221E/FAF7F4?text=Indian+Candle+Transition';"
+                             alt="Indian Candle Makeup Transition"
+                             class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md bg-black/65 text-white flex items-center gap-1">
+                            <i data-lucide="play" class="w-2.5 h-2.5 fill-white"></i> 3,4K+ Views
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md bg-white/85 text-[#2C221E]">
+                            Reels
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] uppercase tracking-wider font-bold" style="color: var(--accent);">Beauty Transition</span>
+                        <h3 class="font-semibold text-sm mt-1 mb-1.5">Candlelight Eye Makeup Look</h3>
+                        <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                            Eksplorasi riasan mata dramatis untuk pemula dengan pencahayaan lilin hangat dan transisi mengikuti ketukan musik.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-4 pt-2 border-t flex items-center justify-between text-[11px]" style="border-color: var(--border-color); color: var(--text-secondary);">
+                    <span>Eye Makeup &amp; Liner</span>
+                    <a href="https://instagram.com/rikairma_one" target="_blank" class="font-semibold hover:underline" style="color: var(--accent);">Lihat IG &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Karya 2: Lifestyle / Viral Post -->
+            <div class="work-card glass-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="lifestyle">
+                <div>
+                    <div class="relative h-44 overflow-hidden" style="background: var(--bg-card);">
+                        <img src="karya-hijab-1.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/E4D8CE/2C221E?text=Viral+Hijab+Daily+Look';"
+                             alt="Daily Hijab Look"
+                             class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md bg-black/65 text-white flex items-center gap-1">
+                            <i data-lucide="eye" class="w-2.5 h-2.5"></i> 34,6K Views
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md bg-white/85 text-[#2C221E]">
+                            Top Post
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] uppercase tracking-wider font-bold" style="color: var(--accent);">Hijab &amp; Daily Style</span>
+                        <h3 class="font-semibold text-sm mt-1 mb-1.5">Clean Monochrome Hijab Look</h3>
+                        <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                            Konten gaya hijab minimalis yang meraih interaksi organik tinggi (2.100+ likes &amp; ratusan simpanan).
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-4 pt-2 border-t flex items-center justify-between text-[11px]" style="border-color: var(--border-color); color: var(--text-secondary);">
+                    <span>Hijab &amp; Apparel</span>
+                    <a href="https://instagram.com/rikairma_one" target="_blank" class="font-semibold hover:underline" style="color: var(--accent);">Lihat IG &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Karya 3: Beauty Product Flatlay & Story -->
+            <div class="work-card glass-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="beauty">
+                <div>
+                    <div class="relative h-44 overflow-hidden" style="background: var(--bg-card);">
+                        <img src="karya-flatlay.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/F2ECE6/6E5A52?text=Aesthetic+Product+Review';"
+                             alt="Product Flatlay & Story"
+                             class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md bg-black/65 text-white flex items-center gap-1">
+                            <i data-lucide="sparkles" class="w-2.5 h-2.5"></i> High Story Tap
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md bg-white/85 text-[#2C221E]">
+                            Story Series
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] uppercase tracking-wider font-bold" style="color: var(--accent);">Product Storytelling</span>
+                        <h3 class="font-semibold text-sm mt-1 mb-1.5">Beginner Makeup Starter Pack</h3>
+                        <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                            Seri Story editorial dengan foto produk bernuansa hangat, ulasan jujur pemakaian, dan <em>direct brand mention</em>.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-5 pb-4 pt-2 border-t flex items-center justify-between text-[11px]" style="border-color: var(--border-color); color: var(--text-secondary);">
+                    <span>Skincare &amp; Cosmetics</span>
+                    <a href="https://instagram.com/rikairma_one" target="_blank" class="font-semibold hover:underline" style="color: var(--accent);">Lihat IG &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Collaboration Builder -->
+    <section id="estimator" class="max-w-4xl mx-auto px-5 py-12 reveal">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.16em] font-bold" style="color: var(--accent);">Interactive Booking</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold mt-0.5">Pilih Paket Kerja Sama</h2>
+                    <p class="text-xs mt-1" style="color: var(--text-secondary);">Ketuk layanan di bawah untuk menyusun brief kerja sama otomatis ke WhatsApp.</p>
+                </div>
+                <span class="text-xs font-semibold px-3.5 py-1.5 rounded-full soft-card self-start sm:self-auto" style="color: var(--accent);">
+                    Open Paid Endorse &amp; Barter
+                </span>
+            </div>
+
+            <!-- Pilihan Layanan Interaktif (Multi-Select) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6" id="packageList">
+                <button type="button" onclick="togglePackage(this, 'Instagram Reels (15–60s)')" class="pkg-btn text-left p-4 rounded-2xl soft-card flex items-start justify-between gap-3 cursor-pointer hover:opacity-90">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-xl glass-card shrink-0 mt-0.5"><i data-lucide="film" class="w-4 h-4" style="color: var(--accent);"></i></div>
+                        <div>
+                            <h3 class="font-semibold text-sm">Instagram Reels (15–60s)</h3>
+                            <p class="text-xs mt-0.5" style="color: var(--text-secondary);">GRWM, tutorial, atau soft-selling review.</p>
+                        </div>
+                    </div>
+                    <div class="check-circle w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-1" style="border-color: var(--accent);">
+                        <i data-lucide="check" class="w-3 h-3 hidden"></i>
+                    </div>
+                </button>
+
+                <button type="button" onclick="togglePackage(this, 'Instagram Story (3 Frame)')" class="pkg-btn text-left p-4 rounded-2xl soft-card flex items-start justify-between gap-3 cursor-pointer hover:opacity-90">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-xl glass-card shrink-0 mt-0.5"><i data-lucide="smartphone" class="w-4 h-4" style="color: var(--accent);"></i></div>
+                        <div>
+                            <h3 class="font-semibold text-sm">Instagram Story (3 Frame)</h3>
+                            <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Unboxing, demo pemakaian &amp; link produk.</p>
+                        </div>
+                    </div>
+                    <div class="check-circle w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-1" style="border-color: var(--accent);">
+                        <i data-lucide="check" class="w-3 h-3 hidden"></i>
+                    </div>
+                </button>
+
+                <button type="button" onclick="togglePackage(this, 'Photo Feed / Carousel')" class="pkg-btn text-left p-4 rounded-2xl soft-card flex items-start justify-between gap-3 cursor-pointer hover:opacity-90">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-xl glass-card shrink-0 mt-0.5"><i data-lucide="image" class="w-4 h-4" style="color: var(--accent);"></i></div>
+                        <div>
+                            <h3 class="font-semibold text-sm">Photo Feed / Carousel</h3>
+                            <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Foto estetis senada dengan feed + review.</p>
+                        </div>
+                    </div>
+                    <div class="check-circle w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-1" style="border-color: var(--accent);">
+                        <i data-lucide="check" class="w-3 h-3 hidden"></i>
+                    </div>
+                </button>
+
+                <button type="button" onclick="togglePackage(this, 'Cross-Post TikTok & Threads')" class="pkg-btn text-left p-4 rounded-2xl soft-card flex items-start justify-between gap-3 cursor-pointer hover:opacity-90">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-xl glass-card shrink-0 mt-0.5"><i data-lucide="repeat" class="w-4 h-4" style="color: var(--accent);"></i></div>
+                        <div>
+                            <h3 class="font-semibold text-sm">Cross-Post TikTok &amp; Threads</h3>
+                            <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Perluas jangkauan ke akun TikTok &amp; Threads.</p>
+                        </div>
+                    </div>
+                    <div class="check-circle w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-1" style="border-color: var(--accent);">
+                        <i data-lucide="check" class="w-3 h-3 hidden"></i>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Bar Ringkasan Pilihan & Tombol Kirim WA -->
+            <div class="p-4 rounded-2xl soft-card flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-center sm:text-left">
+                    <p class="text-[11px] uppercase tracking-wider font-bold" style="color: var(--accent);">Pilihan Kamu:</p>
+                    <p id="selectedSummary" class="text-xs sm:text-sm font-medium mt-0.5">Belum ada paket dipilih (atau tanya Rate Card lengkap)</p>
+                </div>
+                <button onclick="sendCustomCollabWA()" class="btn-primary w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Tanya Rate Card &amp; Jadwal
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alur Kerja & FAQ Interaktif -->
+    <section id="faq" class="max-w-4xl mx-auto px-5 pb-12 reveal">
+        <div class="mb-6">
+            <span class="text-[11px] uppercase tracking-[0.16em] font-bold" style="color: var(--accent);">Workflow &amp; Terms</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold mt-0.5">Alur Kerja Sama &amp; FAQ</h2>
+        </div>
+
+        <div class="space-y-3" id="faqAccordion">
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer">
+                    <span class="font-semibold text-xs sm:text-sm">01. Bagaimana alur kerja sama &amp; pengiriman produk?</span>
+                    <i data-lucide="chevron-down" class="faq-icon w-4 h-4 shrink-0 transition-transform duration-300" style="color: var(--accent);"></i>
+                </button>
+                <div class="faq-body hidden px-5 pb-4 text-xs leading-relaxed border-t pt-3" style="border-color: var(--border-color); color: var(--text-secondary);">
+                    Setelah konsep dan <em>rate card</em> disepakati via WhatsApp/Email, produk dikirimkan ke alamat saya (area Jawa Barat). Konten akan diproduksi dalam <strong>3–5 hari kerja</strong> setelah paket diterima, dan draf video akan dikirim terlebih dahulu untuk <em>preview</em> sebelum tayang.
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer">
+                    <span class="font-semibold text-xs sm:text-sm">02. Apakah menerima sistem Barter Collaboration?</span>
+                    <i data-lucide="chevron-down" class="faq-icon w-4 h-4 shrink-0 transition-transform duration-300" style="color: var(--accent);"></i>
+                </button>
+                <div class="faq-body hidden px-5 pb-4 text-xs leading-relaxed border-t pt-3" style="border-color: var(--border-color); color: var(--text-secondary);">
+                    Ya! Terbuka untuk sistem <em>barter</em> khusus produk kecantikan, <em>skincare</em>, fesyen hijab, atau perlengkapan produktivitas yang sesuai dengan karakter audiens saya, dengan detail <em>deliverables</em> yang disepakati bersama di awal.
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer">
+                    <span class="font-semibold text-xs sm:text-sm">03. Apakah brand bisa meminta revisi atau hak repost?</span>
+                    <i data-lucide="chevron-down" class="faq-icon w-4 h-4 shrink-0 transition-transform duration-300" style="color: var(--accent);"></i>
+                </button>
+                <div class="faq-body hidden px-5 pb-4 text-xs leading-relaxed border-t pt-3" style="border-color: var(--border-color); color: var(--text-secondary);">
+                    Setiap kerja sama sudah termasuk <strong>1x revisi minor</strong> (teks, <em>caption</em>, atau pemotongan klip) sebelum konten diunggah. Brand juga diperbolehkan melakukan <em>repost</em> organik di akun resmi brand dengan menyertakan kredit <code>@rikairma_one</code>.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase Jasa Pembuatan Website Portofolio & Media Kit -->
+    <section id="jasa-web" class="max-w-4xl mx-auto px-5 pb-14 reveal">
+        <div class="rounded-3xl p-7 sm:p-9 relative overflow-hidden shadow-lg" style="background-color: var(--btn-bg); color: var(--btn-text);">
+            <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="max-w-xl">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-bold px-3 py-1 rounded-full mb-3" style="background: rgba(255,255,255,0.14);">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Custom Portfolio Service
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold leading-snug mb-2">
+                        Suka Tampilan Website Interaktif Ini?
+                    </h2>
+                    <p class="text-xs sm:text-sm opacity-85 leading-relaxed">
+                        Saya juga menerima pesanan pembuatan <strong>Interactive Media Kit, Bio Link Estetik, dan Website Portofolio Personal</strong> (untuk kreator, mahasiswa, maupun profesional)—lengkap dengan animasi halus, ganti tema instan, dan siap tampil memukau di HP maupun laptop!
+                    </p>
+                </div>
+                <div class="w-full md:w-auto shrink-0 flex flex-col gap-2.5">
+                    <a href="https://wa.me/6285924045433?text=Halo%20Rika!%20Aku%20lihat%20website%20portofolio%20interaktif%20kamu%20dan%20tertarik%20pesan%20jasa%20pembuatan%20web%20portofolio/media%20kit%20nih." 
+                       target="_blank"
+                       class="px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold text-center transition transform hover:scale-[1.02] flex items-center justify-center gap-2 shadow-md"
+                       style="background-color: var(--bg-main); color: var(--text-primary);">
+                        <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent);"></i>
+                        Pesan Web Portofolio
+                    </a>
+                    <a href="index.html" class="text-center text-xs underline underline-offset-4 opacity-80 hover:opacity-100">
+                        Lihat Portofolio IT &amp; Data Rika &rarr;
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="max-w-3xl mx-auto px-6 py-8 text-center text-xs text-mocha/80 border-t border-latte/60">
-        <p class="mb-1.5">&copy; 2026 Rika Irmawan (@rikairma_one).</p>
-        <p>
-            Mencari layanan Data & Systems Automation? 
-            <a href="index.html" class="text-espresso font-medium underline underline-offset-4 hover:text-roseclay">Lihat Portofolio Profesional</a>.
-        </p>
+    <footer class="max-w-4xl mx-auto px-5 py-8 text-center text-xs border-t" style="border-color: var(--border-color); color: var(--text-secondary);">
+        <p class="mb-1.5">&copy; 2026 Rika Irmawan (@rikairma_one). Designed with Interactive Experience.</p>
+        <div class="flex items-center justify-center gap-4 mt-2">
+            <button onclick="copyText(window.location.href, 'Link Media Kit berhasil disalin!')" class="underline underline-offset-4 hover:opacity-75 cursor-pointer">
+                Salin Link Halaman Ini
+            </button>
+            <span>&bull;</span>
+            <a href="https://instagram.com/rikairma_one" target="_blank" class="underline underline-offset-4 hover:opacity-75">
+                Instagram @rikairma_one
+            </a>
+        </div>
     </footer>
+
+    <!-- Toast Notification Elegan -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full shadow-xl text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-4" style="background-color: var(--btn-bg); color: var(--btn-text);">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastText">Berhasil disalin!</span>
+    </div>
+
+    <!-- Modal Verifikasi Insight Instagram -->
+    <div id="insightModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 shadow-2xl relative" style="background: var(--bg-main);">
+            <button onclick="closeInsightModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full soft-card flex items-center justify-center cursor-pointer hover:opacity-75">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--accent);">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> Verified Creator Data
+            </div>
+            <h3 class="font-serif text-xl font-semibold mb-2">Ringkasan Insight 30 Hari Terakhir</h3>
+            <p class="text-xs leading-relaxed mb-4" style="color: var(--text-secondary);">
+                Data di bawah diambil langsung dari <strong>Dasbor Profesional Instagram (@rikairma_one)</strong> periode 6 Nov – 5 Des:
+            </p>
+            <div class="space-y-2.5 text-xs mb-5">
+                <div class="p-3 rounded-xl soft-card flex justify-between items-center">
+                    <span style="color: var(--text-secondary);">Total Tayangan (Views)</span>
+                    <span class="font-bold">72.585 (+388,1%)</span>
+                </div>
+                <div class="p-3 rounded-xl soft-card flex justify-between items-center">
+                    <span style="color: var(--text-secondary);">Total Pengikut (Followers)</span>
+                    <span class="font-bold">21.758 (+232 bersih)</span>
+                </div>
+                <div class="p-3 rounded-xl soft-card flex justify-between items-center">
+                    <span style="color: var(--text-secondary);">Dominasi Usia &amp; Lokasi</span>
+                    <span class="font-bold">18–34 Thn (81,5%) &bull; ID (95,6%)</span>
+                </div>
+            </div>
+            <button onclick="closeInsightModal()" class="btn-primary w-full py-2.5 rounded-full text-xs font-semibold cursor-pointer">
+                Tutup Ringkasan
+            </button>
+        </div>
+    </div>
 
     <script>
         lucide.createIcons();
+
+        // 1. Live Theme Switcher
+        function setSiteTheme(theme) {
+            if (theme === 'cream') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+            showToast(
+                theme === 'cream' ? 'Tema: Warm Cream Editorial' :
+                theme === 'dark' ? 'Tema: Midnight Espresso' : 'Tema: Sage & Blush Pink'
+            );
+        }
+
+        // 2. Typing Effect di Hero
+        const roles = [
+            "Daily Beauty & Hijab Creator",
+            "Beginner Makeup Enthusiast",
+            "Data Analyst & AI Creator",
+            "Open for Brand Collaboration"
+        ];
+        let roleIdx = 0, charIdx = 0, isDeleting = false;
+        const typingEl = document.getElementById('typingRole');
+
+        function typeLoop() {
+            const current = roles[roleIdx];
+            if (isDeleting) {
+                typingEl.textContent = current.substring(0, charIdx--);
+            } else {
+                typingEl.textContent = current.substring(0, charIdx++);
+            }
+
+            let speed = isDeleting ? 40 : 75;
+            if (!isDeleting && charIdx === current.length + 1) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                roleIdx = (roleIdx + 1) % roles.length;
+                speed = 400;
+            }
+            setTimeout(typeLoop, speed);
+        }
+        typeLoop();
+
+        // 3. Scroll Progress Bar & Scroll Reveal Observer
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+
+                    // Jalankan animasi angka (Count-Up) jika ada di dalam section
+                    entry.target.querySelectorAll('.count-up').forEach(counter => {
+                        if (counter.dataset.animated) return;
+                        counter.dataset.animated = "true";
+                        const target = parseFloat(counter.dataset.target);
+                        const suffix = counter.dataset.suffix || '';
+                        const decimals = parseInt(counter.dataset.decimals || 0);
+                        const duration = 1400;
+                        const startTime = performance.now();
+
+                        function updateCount(now) {
+                            const elapsed = now - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const easeOut = 1 - Math.pow(1 - progress, 3);
+                            const currentVal = (target * easeOut).toFixed(decimals).replace('.', ',');
+                            counter.textContent = currentVal + suffix;
+                            if (progress < 1) requestAnimationFrame(updateCount);
+                        }
+                        requestAnimationFrame(updateCount);
+                    });
+
+                    // Jalankan animasi progress bar usia
+                    entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+                        bar.style.width = bar.dataset.width;
+                    });
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 4. Efek 3D Tilt halus saat hover/sentuh kartu
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rotateX = ((y / rect.height) - 0.5) * -8;
+                const rotateY = ((x / rect.width) - 0.5) * 8;
+                card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+            });
+        });
+
+        // 5. Interactive Collaboration Builder
+        const selectedPackages = new Set();
+        function togglePackage(btn, pkgName) {
+            const checkIcon = btn.querySelector('.check-circle svg');
+            const circle = btn.querySelector('.check-circle');
+
+            if (selectedPackages.has(pkgName)) {
+                selectedPackages.delete(pkgName);
+                btn.style.borderColor = 'var(--border-color)';
+                circle.style.backgroundColor = 'transparent';
+                checkIcon.classList.add('hidden');
+            } else {
+                selectedPackages.add(pkgName);
+                btn.style.borderColor = 'var(--accent)';
+                circle.style.backgroundColor = 'var(--accent)';
+                checkIcon.classList.remove('hidden');
+                checkIcon.style.color = '#FFFFFF';
+            }
+
+            const summaryEl = document.getElementById('selectedSummary');
+            if (selectedPackages.size === 0) {
+                summaryEl.textContent = 'Belum ada paket dipilih (atau tanya Rate Card lengkap)';
+            } else {
+                summaryEl.textContent = Array.from(selectedPackages).join(' + ');
+            }
+        }
+
+        function sendCustomCollabWA() {
+            const items = selectedPackages.size > 0
+                ? `untuk paket: *${Array.from(selectedPackages).join(', ')}*`
+                : `dan info lengkap *Rate Card*`;
+            const text = encodeURIComponent(`Halo Rika! Saya sudah lihat Interactive Media Kit @rikairma_one dan tertarik kerja sama ${items}. Boleh info detailnya?`);
+            window.open(`https://wa.me/6285924045433?text=${text}`, '_blank');
+        }
+
+        // 6. Clipboard Copy & Toast Notification
+        function copyText(text, message) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(message);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        // 7. Filter Galeri Karya (Selected Works)
+        function filterWorks(category, clickedBtn) {
+            document.querySelectorAll('.work-filter-btn').forEach(btn => {
+                btn.style.backgroundColor = 'transparent';
+                btn.style.color = 'var(--text-secondary)';
+                btn.classList.remove('font-semibold');
+            });
+            clickedBtn.style.backgroundColor = 'var(--btn-bg)';
+            clickedBtn.style.color = 'var(--btn-text)';
+            clickedBtn.classList.add('font-semibold');
+
+            document.querySelectorAll('.work-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 8. Accordion FAQ Buka-Tutup
+        function toggleFaq(btn) {
+            const body = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            const isHidden = body.classList.contains('hidden');
+
+            document.querySelectorAll('.faq-body').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.faq-icon').forEach(ic => ic.style.transform = 'rotate(0deg)');
+
+            if (isHidden) {
+                body.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // 9. Modal Verifikasi Insight
+        function openInsightModal() {
+            const modal = document.getElementById('insightModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeInsightModal() {
+            const modal = document.getElementById('insightModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
     </script>
 </body>
 </html>
