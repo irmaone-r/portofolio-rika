@@ -798,56 +798,61 @@
             document.getElementById('scrollProgress').style.width = progress + '%';
         });
 
+        function triggerSectionAnimations(section) {
+            section.classList.add('active');
+
+            // Jalankan animasi angka (Count-Up) secara halus saat masuk layar
+            section.querySelectorAll('.count-up').forEach(counter => {
+                if (counter.dataset.animated === "true") return;
+                counter.dataset.animated = "true";
+                const target = parseFloat(counter.dataset.target);
+                const suffix = counter.dataset.suffix || '';
+                const decimals = parseInt(counter.dataset.decimals || 0);
+                const duration = 1800;
+                const startTime = performance.now();
+
+                function updateCount(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    const currentVal = (target * easeOut).toFixed(decimals).replace('.', ',');
+                    counter.textContent = currentVal + suffix;
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        counter.textContent = target.toFixed(decimals).replace('.', ',') + suffix;
+                    }
+                }
+                requestAnimationFrame(updateCount);
+            });
+
+            // Jalankan animasi progress bar usia
+            section.querySelectorAll('.progress-fill').forEach(bar => {
+                bar.style.width = bar.dataset.width;
+            });
+        }
+
+        function checkVisibleSections() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 20 && rect.bottom > 0) {
+                    triggerSectionAnimations(el);
+                }
+            });
+        }
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-
-                    // Jalankan animasi angka (Count-Up) jika ada di dalam section
-                    entry.target.querySelectorAll('.count-up').forEach(counter => {
-                        if (counter.dataset.animated) return;
-                        counter.dataset.animated = "true";
-                        const target = parseFloat(counter.dataset.target);
-                        const suffix = counter.dataset.suffix || '';
-                        const decimals = parseInt(counter.dataset.decimals || 0);
-                        const duration = 1400;
-                        const startTime = performance.now();
-
-                        function updateCount(now) {
-                            const elapsed = now - startTime;
-                            const progress = Math.min(elapsed / duration, 1);
-                            const easeOut = 1 - Math.pow(1 - progress, 3);
-                            const currentVal = (target * easeOut).toFixed(decimals).replace('.', ',');
-                            counter.textContent = currentVal + suffix;
-                            if (progress < 1) requestAnimationFrame(updateCount);
-                        }
-                        requestAnimationFrame(updateCount);
-                    });
-
-                    // Jalankan animasi progress bar usia
-                    entry.target.querySelectorAll('.progress-fill').forEach(bar => {
-                        bar.style.width = bar.dataset.width;
-                    });
+                    triggerSectionAnimations(entry.target);
                 }
             });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.05 });
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // 4. Efek 3D Tilt halus saat hover/sentuh kartu
-        document.querySelectorAll('.tilt-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const rotateX = ((y / rect.height) - 0.5) * -8;
-                const rotateY = ((x / rect.width) - 0.5) * 8;
-                card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-            });
-        });
+        window.addEventListener('scroll', checkVisibleSections, { passive: true });
+        window.addEventListener('resize', checkVisibleSections, { passive: true });
+        setTimeout(checkVisibleSections, 300);
 
         // 5. Interactive Collaboration Builder
         const selectedPackages = new Set();
